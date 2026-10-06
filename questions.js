@@ -241,6 +241,141 @@ print(x)`,
         tr: `min() verilen değerlerin en küçüğünü döndürür.`,
         en: `min() returns the smallest of the given values.`
       }
+    },
+    {
+      code: `x = 4
+x = x * 2
+print(x)`,
+      options: ["4", "8", "6", ERR],
+      answer: 1,
+      explanation: {
+        tr: `x önce 4 olur, sonra x = x * 2 ile 8 olur ve ekrana 8 yazılır.`,
+        en: `x becomes 4, then x = x * 2 makes it 8, so 8 is printed.`
+      }
+    },
+    {
+      code: `print("hello"[-2])`,
+      options: ["h", "e", "l", "o"],
+      answer: 2,
+      explanation: {
+        tr: `Negatif indeksler sondan sayar: -1 'o', -2 ise 'l'dir.`,
+        en: `Negative indexes count from the end: -1 is 'o', so -2 is 'l'.`
+      }
+    },
+    {
+      code: `print(9 // 2)`,
+      options: ["4", "4.5", "5", "1"],
+      answer: 0,
+      explanation: {
+        tr: `// tam sayı bölmedir; 9 / 2 = 4.5 olduğundan tabanı 4'tür.`,
+        en: `// is integer (floor) division; 9 / 2 = 4.5, floored to 4.`
+      }
+    },
+    {
+      code: `print(type("5"))`,
+      options: ["<class 'int'>", "<class 'str'>", "<class 'float'>", ERR],
+      answer: 1,
+      explanation: {
+        tr: `Tırnak içindeki 5 bir string'dir; tipi str'dir. Sayıya çevirmek için int("5") gerekir.`,
+        en: `"5" in quotes is a string, so its type is str. Use int("5") to convert it to a number.`
+      }
+    },
+    {
+      code: `x = [1, 2, 3]
+print(len(x))`,
+      options: ["2", "3", "4", ERR],
+      answer: 1,
+      explanation: {
+        tr: `len() listedeki eleman sayısını verir: 3.`,
+        en: `len() returns the number of items in the list: 3.`
+      }
+    },
+    {
+      code: `x = 10
+print(x > 5)`,
+      options: ["True", "False", "10", ERR],
+      answer: 0,
+      explanation: {
+        tr: `10 > 5 karşılaştırması doğru olduğu için True yazdırılır.`,
+        en: `The comparison 10 > 5 is true, so True is printed.`
+      }
+    },
+    {
+      code: `print("a" + "b" * 2)`,
+      options: ["ab2", "abb", "aab", ERR],
+      answer: 1,
+      explanation: {
+        tr: `Önce çarpma yapılır: "b" * 2 = "bb"; sonra "a" + "bb" = "abb".`,
+        en: `Multiplication happens first: "b" * 2 = "bb", then "a" + "bb" = "abb".`
+      }
+    },
+    {
+      code: `total = 0
+for i in range(3):
+    total += i
+print(total)`,
+      options: ["3", "6", "2", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Döngü i = 0, 1, 2 değerlerini alır; toplam 0 + 1 + 2 = 3 olur.`,
+        en: `The loop runs for i = 0, 1, 2; the total becomes 0 + 1 + 2 = 3.`
+      }
+    },
+    {
+      code: `print(abs(-7))`,
+      options: ["7", "-7", "0", ERR],
+      answer: 0,
+      explanation: {
+        tr: `abs() mutlak değeri verir: |-7| = 7.`,
+        en: `abs() returns the absolute value: |-7| = 7.`
+      }
+    },
+    {
+      code: `t = (1, 2)
+print(t[0])`,
+      options: ["1", "2", "(1, 2)", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Tuple'larda da indeksleme vardır; t[0] ilk elemanı verir: 1.`,
+        en: `Tuples support indexing; t[0] returns the first element: 1.`
+      }
+    },
+    {
+      code: `d = {"x": 1}
+print(d["x"])`,
+      options: ["1", "x", "{'x': 1}", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Sözlükten anahtarla değer okunur: d["x"] → 1.`,
+        en: `A dictionary value is read by its key: d["x"] → 1.`
+      }
+    },
+    {
+      code: `print(bool([]))`,
+      options: ["True", "False", "[]", ERR],
+      answer: 1,
+      explanation: {
+        tr: `Boş liste falsy'dir; bool([]) False döner.`,
+        en: `An empty list is falsy, so bool([]) returns False.`
+      }
+    },
+    {
+      code: `print("A-B".split("-")[0])`,
+      options: ["A", "AB", "B", ERR],
+      answer: 0,
+      explanation: {
+        tr: `split("-") → ["A", "B"]; [0] ilk elemanı verir: "A".`,
+        en: `split("-") gives ["A", "B"]; index [0] returns "A".`
+      }
+    },
+    {
+      code: `print(not True)`,
+      options: ["True", "False", ERR, "None"],
+      answer: 1,
+      explanation: {
+        tr: `not operatörü değeri tersine çevirir: not True → False.`,
+        en: `The not operator flips the value: not True → False.`
+      }
     }
   ],
 
@@ -505,6 +640,141 @@ print(nums)`,
       explanation: {
         tr: `Listeler değiştirilebilir (mutable); indekse atama yapılabilir.`,
         en: `Lists are mutable, so assignment to an index works.`
+      }
+    },
+    {
+      code: `print([0] * 4)`,
+      options: ["[0, 0, 0, 0]", "[0, 4]", "[4]", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Liste çarpı tam sayı, listeyi tekrarlar: dört sıfırlı liste oluşur.`,
+        en: `A list multiplied by an integer repeats it: a list of four zeros.`
+      }
+    },
+    {
+      code: `print("Python".lower().startswith("py"))`,
+      options: ["True", "False", ERR, "\"py\""],
+      answer: 0,
+      explanation: {
+        tr: `lower() → "python"; startswith("py") baş harfleri kontrol eder → True.`,
+        en: `lower() gives "python"; startswith("py") checks the beginning → True.`
+      }
+    },
+    {
+      code: `d = {"a": 1, "b": 2}
+print(list(d.keys()))`,
+      options: ["['a', 'b']", "[1, 2]", "{'a', 'b'}", ERR],
+      answer: 0,
+      explanation: {
+        tr: `keys() anahtarları verir; list() bunu listeye çevirir: ['a', 'b'].`,
+        en: `keys() returns the keys; list() converts them: ['a', 'b'].`
+      }
+    },
+    {
+      code: `print({1, 2} & {2, 3})`,
+      options: ["{2}", "{1, 2, 3}", "{1, 3}", ERR],
+      answer: 0,
+      explanation: {
+        tr: `& kesişim operatörüdür; iki kümede ortak olan eleman 2'dir.`,
+        en: `& is the intersection operator; the shared element is 2.`
+      }
+    },
+    {
+      code: `def f(x):
+    return x + 1
+print(f(4))`,
+      options: ["4", "5", "6", ERR],
+      answer: 1,
+      explanation: {
+        tr: `f(4) çağrısı 4 + 1 = 5 döndürür.`,
+        en: `f(4) returns 4 + 1 = 5.`
+      }
+    },
+    {
+      code: `nums = [3, 1, 2]
+nums.sort()
+print(nums[0])`,
+      options: ["3", "1", "2", ERR],
+      answer: 1,
+      explanation: {
+        tr: `sort() listeyi yerinde sıralar: [1, 2, 3]; ilk eleman 1'dir.`,
+        en: `sort() sorts the list in place: [1, 2, 3]; the first element is 1.`
+      }
+    },
+    {
+      code: `print(",".join(["a", "b"]))`,
+      options: ["a,b", "a b", "ab", ERR],
+      answer: 0,
+      explanation: {
+        tr: `join() liste elemanlarını ayraçla birleştirir: "a" + "," + "b" = "a,b".`,
+        en: `join() concatenates the items with the separator: "a,b".`
+      }
+    },
+    {
+      code: `print(int("7") * 2)`,
+      options: ["77", "14", "\"14\"", ERR],
+      answer: 1,
+      explanation: {
+        tr: `int("7") = 7; 7 * 2 = 14.`,
+        en: `int("7") = 7; 7 * 2 = 14.`
+      }
+    },
+    {
+      code: `a, b = (1, 2)
+print(a, b)`,
+      options: ["1 2", "(1, 2)", "2 1", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Tuple açılımı (unpacking) ile a = 1, b = 2 olur; print ikisini boşlukla yazar.`,
+        en: `Tuple unpacking sets a = 1 and b = 2; print writes both separated by a space.`
+      }
+    },
+    {
+      code: `x = 5
+print("big" if x > 3 else "small")`,
+      options: ["big", "small", "True", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Koşullu ifade: x > 3 doğru olduğundan "big" seçilir.`,
+        en: `Conditional expression: since x > 3 is true, "big" is chosen.`
+      }
+    },
+    {
+      code: `print(list(range(1, 4)))`,
+      options: ["[1, 2, 3]", "[1, 2, 3, 4]", "[0, 1, 2]", ERR],
+      answer: 0,
+      explanation: {
+        tr: `range(1, 4) 1'den başlar, 4'ü dahil etmez: 1, 2, 3.`,
+        en: `range(1, 4) starts at 1 and stops before 4: 1, 2, 3.`
+      }
+    },
+    {
+      code: `print(max([4, 9, 2]))`,
+      options: ["4", "9", "2", ERR],
+      answer: 1,
+      explanation: {
+        tr: `max() listedeki en büyük değeri verir: 9.`,
+        en: `max() returns the largest value in the list: 9.`
+      }
+    },
+    {
+      code: `d = {"a": 1}
+d.update({"b": 2})
+print(len(d))`,
+      options: ["1", "2", "3", ERR],
+      answer: 1,
+      explanation: {
+        tr: `update() yeni anahtar ekler; sözlükte 2 eleman olur.`,
+        en: `update() adds the new key, so the dictionary has 2 items.`
+      }
+    },
+    {
+      code: `print([1, 2] * 2)`,
+      options: ["[1, 2, 1, 2]", "[2, 4]", "[[1, 2], [1, 2]]", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Liste çarpımı elemanları değil listeyi tekrarlar: [1, 2, 1, 2].`,
+        en: `List multiplication repeats the list itself: [1, 2, 1, 2].`
       }
     }
   ],
@@ -775,6 +1045,145 @@ print(f(1))`,
       explanation: {
         tr: `sum(iterable, start) başlangıç değerini de ekler: 10 + 1 + 2 + 3 = 16.`,
         en: `sum(iterable, start) includes the starting value: 10 + 1 + 2 + 3 = 16.`
+      }
+    },
+    {
+      code: `def f(a, b):
+    return a - b
+print(f(b=1, a=3))`,
+      options: ["2", "-2", "4", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Argümanlar isimle verildiği için sıra önemli değil: a = 3, b = 1 → 3 - 1 = 2.`,
+        en: `Arguments are passed by name, so order does not matter: a = 3, b = 1 → 3 - 1 = 2.`
+      }
+    },
+    {
+      code: `print(0 == False)`,
+      options: ["True", "False", "0", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Python'da False sayısal olarak 0'a eşittir; 0 == False → True.`,
+        en: `In Python, False equals 0 numerically, so 0 == False is True.`
+      }
+    },
+    {
+      code: `print("abc".find("z"))`,
+      options: ["-1", "0", "2", ERR],
+      answer: 0,
+      explanation: {
+        tr: `find(), karakter bulunamazsa -1 döndürür.`,
+        en: `find() returns -1 when the character is not found.`
+      }
+    },
+    {
+      code: `print(sum(x * 2 for x in [1, 2]))`,
+      options: ["6", "3", "12", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Üreteç 2 ve 4 değerlerini üretir; sum bunları toplar: 6.`,
+        en: `The generator yields 2 and 4; sum adds them: 6.`
+      }
+    },
+    {
+      code: `x = 1
+def f():
+    return x + 1
+print(f())`,
+      options: ["1", "2", ERR, "None"],
+      answer: 1,
+      explanation: {
+        tr: `Fonksiyon içinde atama olmadığı için x global değişkenden okunur: 1 + 1 = 2.`,
+        en: `Since x is not assigned inside the function, it is read from the global scope: 1 + 1 = 2.`
+      }
+    },
+    {
+      code: `print(7 % 4)`,
+      options: ["3", "1", "1.75", "2"],
+      answer: 0,
+      explanation: {
+        tr: `7'nin 4'e bölümünden kalan 3'tür.`,
+        en: `The remainder of 7 divided by 4 is 3.`
+      }
+    },
+    {
+      code: `a, *b = [1, 2, 3]
+print(b)`,
+      options: ["[2, 3]", "[1, 2, 3]", "2", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Yıldızlı isim kalan tüm elemanları liste olarak toplar: [2, 3].`,
+        en: `The starred name collects the remaining items into a list: [2, 3].`
+      }
+    },
+    {
+      code: `d = dict(a=1)
+print(d["a"])`,
+      options: ["1", "{'a': 1}", ERR, "None"],
+      answer: 0,
+      explanation: {
+        tr: `dict(a=1) anahtar-değer çiftinden sözlük oluşturur; d["a"] → 1.`,
+        en: `dict(a=1) builds a dictionary from keyword arguments; d["a"] → 1.`
+      }
+    },
+    {
+      code: `print(False or "x")`,
+      options: ["x", "True", "False", ERR],
+      answer: 0,
+      explanation: {
+        tr: `or operatörü ilk truthy değeri döndürür; False falsy olduğundan "x" döner.`,
+        en: `or returns the first truthy value; since False is falsy, "x" is returned.`
+      }
+    },
+    {
+      code: `x = {1, 2}
+x.add(3)
+print(len(x))`,
+      options: ["2", "3", "4", ERR],
+      answer: 1,
+      explanation: {
+        tr: `add() kümeye eleman ekler; küme {1, 2, 3} olur ve len 3'tür.`,
+        en: `add() inserts an element; the set becomes {1, 2, 3} and len is 3.`
+      }
+    },
+    {
+      code: `print(2.5 + 0.5)`,
+      options: ["3", "3.0", "3.5", ERR],
+      answer: 1,
+      explanation: {
+        tr: `İki float'ın toplamı float'tır: 3.0.`,
+        en: `The sum of two floats is a float: 3.0.`
+      }
+    },
+    {
+      code: `print(all([1, 2]))`,
+      options: ["True", "False", "2", ERR],
+      answer: 0,
+      explanation: {
+        tr: `all() tüm elemanlar truthy ise True döner; 1 ve 2 truthy'dir.`,
+        en: `all() returns True when every element is truthy; 1 and 2 are truthy.`
+      }
+    },
+    {
+      code: `class Dog:
+    pass
+d = Dog()
+print(type(d).__name__)`,
+      options: ["Dog", "object", "type", ERR],
+      answer: 0,
+      explanation: {
+        tr: `d bir Dog nesnesidir; type(d).__name__ sınıfın adını verir: "Dog".`,
+        en: `d is a Dog instance; type(d).__name__ returns the class name: "Dog".`
+      }
+    },
+    {
+      code: `name = "Py"
+print(f"Hi {name}")`,
+      options: ["Hi Py", "Hi {name}", "Hi name", ERR],
+      answer: 0,
+      explanation: {
+        tr: `f-string süslü parantez içindeki değişkeni değeriyle değiştirir: "Hi Py".`,
+        en: `An f-string replaces the expression in braces with its value: "Hi Py".`
       }
     }
   ],
@@ -1080,11 +1489,168 @@ print(f())`,
         tr: `finally bloğundaki return, try bloğundakine üstün gelir; bu yüzden "finally" döner. İyi bir pratik değildir.`,
         en: `A return inside finally overrides the return from try, so "finally" is returned. This is why it is considered bad practice.`
       }
+    },
+    {
+      code: `print(-2 ** 2)`,
+      options: ["4", "-4", "0", ERR],
+      answer: 1,
+      explanation: {
+        tr: `Üs alma tekli eksiden önce gelir: -(2 ** 2) = -(4) = -4.`,
+        en: `Exponentiation binds tighter than unary minus: -(2 ** 2) = -4.`
+      }
+    },
+    {
+      code: `print([1, 2, 3][::-1][0])`,
+      options: ["3", "1", "2", ERR],
+      answer: 0,
+      explanation: {
+        tr: `[::-1] listeyi ters çevirir: [3, 2, 1]; [0] ilk elemanı verir: 3.`,
+        en: `[::-1] reverses the list to [3, 2, 1]; [0] returns the first element: 3.`
+      }
+    },
+    {
+      code: `d = {"a": 1}
+print("a" in d, 1 in d)`,
+      options: ["True False", "True True", "False False", "False True"],
+      answer: 0,
+      explanation: {
+        tr: `in operatörü sözlükte anahtarlara bakar; "a" anahtar, 1 ise değerdir → True False.`,
+        en: `The in operator checks keys, not values: "a" is a key, 1 is a value → True False.`
+      }
+    },
+    {
+      code: `import copy
+a = [[1]]
+b = copy.deepcopy(a)
+a[0][0] = 9
+print(b)`,
+      options: ["[[1]]", "[[9]]", "[[1], [9]]", ERR],
+      answer: 0,
+      explanation: {
+        tr: `deepcopy iç içe nesneleri de kopyalar; a'yı değiştirmek b'yi etkilemez: [[1]].`,
+        en: `deepcopy copies nested objects too; changing a does not affect b: [[1]].`
+      }
+    },
+    {
+      code: `def outer():
+    x = 1
+    def inner():
+        return x + 1
+    return inner
+print(outer()())`,
+      options: ["1", "2", ERR, "None"],
+      answer: 1,
+      explanation: {
+        tr: `inner, x değişkenini kapatma (closure) olarak yakalar; outer()() → 2.`,
+        en: `inner closes over x; outer()() → 2.`
+      }
+    },
+    {
+      code: `try:
+    int("a")
+except ValueError:
+    print("V")`,
+      options: ["V", "a", "ValueError", ERR],
+      answer: 0,
+      explanation: {
+        tr: `int("a") ValueError fırlatır; except bloğu "V" yazar.`,
+        en: `int("a") raises a ValueError; the except block prints "V".`
+      }
+    },
+    {
+      code: `def g():
+    for i in range(3):
+        yield i * 10
+print(list(g()))`,
+      options: ["[0, 10, 20]", "[0, 1, 2]", "[10, 20, 30]", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Generator 0, 10 ve 20 üretir; list() hepsini toplar.`,
+        en: `The generator yields 0, 10 and 20; list() collects them.`
+      }
+    },
+    {
+      code: `class A:
+    def hi(self):
+        return "A"
+class B(A):
+    def hi(self):
+        return super().hi() + "B"
+print(B().hi())`,
+      options: ["AB", "A", "B", ERR],
+      answer: 0,
+      explanation: {
+        tr: `super().hi() üst sınıfın metodunu çağırır: "A" + "B" = "AB".`,
+        en: `super().hi() calls the parent method: "A" + "B" = "AB".`
+      }
+    },
+    {
+      code: `print(1 < 2 == True)`,
+      options: ["True", "False", "2", ERR],
+      answer: 1,
+      explanation: {
+        tr: `Zincir: (1 < 2) and (2 == True). 2 == True yanlış olduğundan sonuç False.`,
+        en: `Chained: (1 < 2) and (2 == True). Since 2 == True is false, the result is False.`
+      }
+    },
+    {
+      code: `print(6 & 3)`,
+      options: ["2", "3", "7", "18"],
+      answer: 0,
+      explanation: {
+        tr: `& bit düzeyinde VE'dir: 110 & 011 = 010 = 2.`,
+        en: `& is bitwise AND: 110 & 011 = 010 = 2.`
+      }
+    },
+    {
+      code: `print({x: x ** 2 for x in range(2)})`,
+      options: ["{0: 0, 1: 1}", "[0, 1]", "{0, 1}", ERR],
+      answer: 0,
+      explanation: {
+        tr: `Sözlük üreteci x → x² eşlemesi kurar: {0: 0, 1: 1}.`,
+        en: `The dict comprehension maps x → x²: {0: 0, 1: 1}.`
+      }
+    },
+    {
+      code: `print([x + y for x in [1] for y in [10, 20]])`,
+      options: ["[11, 21]", "[1, 10, 20]", "[11, 12]", ERR],
+      answer: 0,
+      explanation: {
+        tr: `İç içe döngü: x = 1 sabit; 1 + 10 = 11 ve 1 + 20 = 21.`,
+        en: `Nested loops: x = 1; 1 + 10 = 11 and 1 + 20 = 21.`
+      }
+    },
+    {
+      code: `def outer():
+    x = 0
+    def inner():
+        nonlocal x
+        x += 1
+        return x
+    inner()
+    return x
+print(outer())`,
+      options: ["0", "1", "2", ERR],
+      answer: 1,
+      explanation: {
+        tr: `nonlocal, dıştaki x'i değiştirmeyi sağlar; inner() x'i 1 yapar ve outer 1 döndürür.`,
+        en: `nonlocal lets inner modify the outer x; after inner() the value is 1.`
+      }
+    },
+    {
+      code: `print(chr(65))`,
+      options: ["A", "65", "B", ERR],
+      answer: 0,
+      explanation: {
+        tr: `chr() Unicode kod noktasını karaktere çevirir: 65 → "A".`,
+        en: `chr() converts a code point to a character: 65 → "A".`
+      }
     }
   ]
 };
 
 const TOPIC_LABELS = {
+  variables: { tr: "Değişkenler", en: "Variables" },
   strings: { tr: "String'ler", en: "Strings" },
   lists: { tr: "Listeler", en: "Lists" },
   tuples: { tr: "Demetler", en: "Tuples" },
@@ -1105,8 +1671,8 @@ const TOPIC_LABELS = {
 };
 
 const TOPICS = {
-  beginner: ["strings", "types", "builtins", "operators", "types", "lists", "strings", "operators", "conditions", "loops", "strings", "tuples", "operators", "types", "types", "strings", "operators", "operators", "types", "types", "strings", "operators", "lists", "types", "builtins"],
-  intermediate: ["lists", "strings", "references", "floats", "sets", "lists", "functions", "builtins", "tuples", "references", "types", "strings", "dicts", "loops", "strings", "lists", "types", "strings", "lists", "dicts", "strings", "tuples", "operators", "strings", "builtins", "floats", "lists"],
-  advanced: ["functions", "functions", "scope", "conditions", "lists", "types", "builtins", "generators", "references", "functions", "sets", "strings", "floats", "builtins", "references", "builtins", "operators", "lists", "functions", "types", "references", "tuples", "types", "lists", "functions", "builtins"],
-  expert: ["functions", "lists", "types", "builtins", "errors", "builtins", "classes", "types", "conditions", "operators", "operators", "dicts", "classes", "lists", "errors", "lists", "lists", "functions", "builtins", "classes", "loops", "generators", "references", "builtins", "dicts", "errors"]
+  beginner: ["strings", "types", "builtins", "operators", "types", "lists", "strings", "operators", "conditions", "loops", "strings", "tuples", "operators", "types", "types", "strings", "operators", "operators", "types", "types", "strings", "operators", "lists", "types", "builtins", "variables", "strings", "operators", "types", "lists", "conditions", "strings", "loops", "builtins", "tuples", "dicts", "types", "strings", "conditions"],
+  intermediate: ["lists", "strings", "references", "floats", "sets", "lists", "functions", "builtins", "tuples", "references", "types", "strings", "dicts", "loops", "strings", "lists", "types", "strings", "lists", "dicts", "strings", "tuples", "operators", "strings", "builtins", "floats", "lists", "lists", "strings", "dicts", "sets", "functions", "lists", "strings", "types", "tuples", "conditions", "loops", "builtins", "dicts", "lists"],
+  advanced: ["functions", "functions", "scope", "conditions", "lists", "types", "builtins", "generators", "references", "functions", "sets", "strings", "floats", "builtins", "references", "builtins", "operators", "lists", "functions", "types", "references", "tuples", "types", "lists", "functions", "builtins", "functions", "types", "strings", "generators", "scope", "operators", "lists", "dicts", "conditions", "sets", "floats", "builtins", "classes", "strings"],
+  expert: ["functions", "lists", "types", "builtins", "errors", "builtins", "classes", "types", "conditions", "operators", "operators", "dicts", "classes", "lists", "errors", "lists", "lists", "functions", "builtins", "classes", "loops", "generators", "references", "builtins", "dicts", "errors", "operators", "lists", "dicts", "references", "functions", "errors", "generators", "classes", "types", "operators", "dicts", "lists", "scope", "builtins"]
 };

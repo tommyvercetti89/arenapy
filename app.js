@@ -299,7 +299,7 @@ const I18N = {
 
 const PY_KEYWORDS = new Set(["False", "None", "True", "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del", "elif", "else", "except", "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "while", "with", "yield"]);
 
-const PY_BUILTINS = new Set(["abs", "all", "any", "append", "bool", "clear", "copy", "count", "dict", "endswith", "enumerate", "extend", "filter", "float", "format", "get", "index", "input", "insert", "int", "isinstance", "items", "iter", "join", "keys", "len", "list", "lower", "map", "max", "min", "next", "open", "pop", "print", "range", "remove", "replace", "repr", "reverse", "round", "set", "setdefault", "sort", "sorted", "split", "startswith", "str", "strip", "sum", "super", "tuple", "type", "update", "upper", "values", "zip"]);
+const PY_BUILTINS = new Set(["abs", "add", "all", "any", "append", "bool", "chr", "clear", "copy", "count", "dict", "discard", "endswith", "enumerate", "extend", "filter", "float", "format", "get", "index", "input", "insert", "int", "intersection", "isinstance", "items", "iter", "join", "keys", "len", "list", "lower", "map", "max", "min", "next", "open", "pop", "print", "range", "remove", "replace", "repr", "reverse", "round", "set", "setdefault", "sort", "sorted", "split", "startswith", "str", "strip", "sum", "super", "tuple", "type", "union", "update", "upper", "values", "zip"]);
 
 const PY_SPECIALS = new Set(["self", "cls"]);
 
@@ -651,6 +651,24 @@ function saveSetup() {
   }
 }
 
+function getSeen(key) {
+  try {
+    const raw = localStorage.getItem("arenapy:seen:" + key);
+    const parsed = JSON.parse(raw || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveSeen(key, refs) {
+  try {
+    localStorage.setItem("arenapy:seen:" + key, JSON.stringify(refs));
+  } catch (e) {
+    return;
+  }
+}
+
 function defaultProgress() {
   return {
     xp: 0,
@@ -820,9 +838,25 @@ function buildPool(difficulty, topic) {
   return pool;
 }
 
-function makeQueue(pool, count, rng) {
-  const picked = rng ? seededShuffle(pool, rng) : shuffle(pool);
-  return picked.slice(0, count).map((q) => {
+function makeQueue(pool, count, rng, seenKey) {
+  let picked;
+
+  if (rng) {
+    picked = seededShuffle(pool, rng).slice(0, count);
+  } else if (seenKey) {
+    const seenSet = new Set(getSeen(seenKey));
+    const unseen = shuffle(pool.filter((q) => !seenSet.has(q.ref)));
+    const rest = shuffle(pool.filter((q) => seenSet.has(q.ref)));
+    picked = unseen.concat(rest).slice(0, count);
+
+    const usedRefs = picked.map((q) => q.ref);
+    const remaining = getSeen(seenKey).filter((ref) => !usedRefs.includes(ref));
+    saveSeen(seenKey, remaining.concat(usedRefs).slice(-80));
+  } else {
+    picked = shuffle(pool).slice(0, count);
+  }
+
+  return picked.map((q) => {
     const options = q.options.map((opt, idx) => ({ raw: opt, correct: idx === q.answer }));
     return { ...q, options: rng ? seededShuffle(options, rng) : shuffle(options) };
   });
@@ -971,7 +1005,7 @@ function startSession(pool, config, meta) {
   state.bestBefore = getBest(meta.difficulty);
 
   const count = state.config.count === "all" ? pool.length : Math.min(state.config.count, pool.length);
-  state.queue = makeQueue(pool, count, meta.rng || null);
+  state.queue = makeQueue(pool, count, meta.rng || null, meta.rng ? null : (meta.seenKey || null));
   state.timeLimit = state.config.time || 0;
 
   els.quizDiffChip.textContent = meta.chipLabel;
@@ -995,6 +1029,7 @@ function startQuiz(difficulty, config) {
   startSession(pool, conf, {
     difficulty,
     track: difficulty,
+    seenKey: difficulty,
     chipLabel,
     retry: () => startQuiz(difficulty, conf)
   });
