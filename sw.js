@@ -1,4 +1,4 @@
-const CACHE = "arenapy-v5";
+const CACHE = "arenapy-v6";
 
 const ASSETS = [
   "./",
