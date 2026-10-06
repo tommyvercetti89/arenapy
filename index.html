@@ -79,6 +79,7 @@
           <button class="btn btn-primary btn-sm" id="dailyBtn" type="button" data-i18n="dailyChallenge">Günlük Meydan Okuma</button>
           <button class="btn btn-ghost btn-sm" id="statsBtn" type="button" data-i18n="statsTitle">İstatistikler</button>
           <button class="btn btn-ghost btn-sm" id="mistakesBtn" type="button" data-i18n="mistakesTest">Yanlışlarımı Çalış</button>
+          <button class="btn btn-ghost btn-sm" id="installBtn" type="button" data-i18n="installApp">Uygulamayı Yükle</button>
         </div>
       </div>
 
@@ -214,6 +215,31 @@
   <footer class="footer container">
     <p data-i18n="footerText">ArenaPy · mantık sorularıyla Python pratiği.</p>
   </footer>
+
+  <div class="modal-backdrop hidden" id="installModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <div class="modal-head">
+        <h3 id="installTitle" data-i18n="installApp">Uygulamayı Yükle</h3>
+        <button class="icon-btn" id="installClose" type="button" title="Kapat" aria-label="Kapat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <p class="modal-text" data-i18n="installIntro">ArenaPy'yi ana ekranına uygulama gibi ekleyebilirsin; çevrimdışı da çalışır.</p>
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label" data-i18n="installAndroidTitle">Android (Chrome)</span>
+          <span class="setting-desc" data-i18n="installAndroidDesc">Tarayıcı menüsünü (üç nokta) aç ve "Uygulamayı yükle" veya "Ana ekrana ekle" seçeneğine dokun.</span>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label" data-i18n="installIosTitle">iPhone / iPad (Safari)</span>
+          <span class="setting-desc" data-i18n="installIosDesc">Paylaş düğmesine dokun ve "Ana Ekrana Ekle" seçeneğini seç.</span>
+        </div>
+      </div>
+      <p class="modal-text" data-i18n="installNote">İpucu: Sayfayı WhatsApp gibi bir uygulamanın içinden değil, doğrudan tarayıcıda (adres çubuğuna yazarak) açmalısın.</p>
+    </div>
+  </div>
 
   <div class="modal-backdrop hidden" id="statsModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">

@@ -69,6 +69,13 @@ const I18N = {
     dailyChallenge: "Günlük Meydan Okuma",
     dailyDone: "Bugün tamamlandı",
     dailyChip: "Günlük",
+    installApp: "Uygulamayı Yükle",
+    installIntro: "ArenaPy'yi ana ekranına uygulama gibi ekleyebilirsin; çevrimdışı da çalışır.",
+    installAndroidTitle: "Android (Chrome)",
+    installAndroidDesc: "Tarayıcı menüsünü (üç nokta) aç ve \"Uygulamayı yükle\" veya \"Ana ekrana ekle\" seçeneğine dokun.",
+    installIosTitle: "iPhone / iPad (Safari)",
+    installIosDesc: "Paylaş düğmesine dokun ve \"Ana Ekrana Ekle\" seçeneğini seç.",
+    installNote: "İpucu: Sayfayı WhatsApp gibi bir uygulamanın içinden değil, doğrudan tarayıcıda (adres çubuğuna yazarak) açmalısın.",
     statLevelLabel: "Seviye",
     statStreakLabel: "Gün Serisi",
     statsTitle: "İstatistikler",
@@ -204,6 +211,13 @@ const I18N = {
     dailyChallenge: "Daily Challenge",
     dailyDone: "Completed today",
     dailyChip: "Daily",
+    installApp: "Install App",
+    installIntro: "Add ArenaPy to your home screen like an app; it also works offline.",
+    installAndroidTitle: "Android (Chrome)",
+    installAndroidDesc: "Open the browser menu (three dots) and tap \"Install app\" or \"Add to Home screen\".",
+    installIosTitle: "iPhone / iPad (Safari)",
+    installIosDesc: "Tap the Share button and choose \"Add to Home Screen\".",
+    installNote: "Tip: Open the page directly in the browser (by typing the address), not inside an app like WhatsApp.",
     statLevelLabel: "Level",
     statStreakLabel: "Day Streak",
     statsTitle: "Statistics",
@@ -370,6 +384,9 @@ const els = {
   statsModal: document.getElementById("statsModal"),
   statsClose: document.getElementById("statsClose"),
   statsContent: document.getElementById("statsContent"),
+  installBtn: document.getElementById("installBtn"),
+  installModal: document.getElementById("installModal"),
+  installClose: document.getElementById("installClose"),
   playgroundBtn: document.getElementById("playgroundBtn"),
   playBackBtn: document.getElementById("playBackBtn"),
   playEditor: document.getElementById("playEditor"),
@@ -415,6 +432,7 @@ let playRunning = false;
 let playPhase = "idle";
 let playWorker = null;
 let playTimer = null;
+let deferredInstallPrompt = null;
 
 function dict() {
   return I18N[state.lang];
@@ -716,7 +734,8 @@ function refreshModalOpen() {
   const open = !els.settingsModal.classList.contains("hidden")
     || !els.helpModal.classList.contains("hidden")
     || !els.setupModal.classList.contains("hidden")
-    || !els.statsModal.classList.contains("hidden");
+    || !els.statsModal.classList.contains("hidden")
+    || !els.installModal.classList.contains("hidden");
   document.body.classList.toggle("modal-open", open);
 }
 
@@ -746,6 +765,8 @@ function applyLanguage(lang) {
   els.setupClose.setAttribute("aria-label", d.close);
   els.statsClose.setAttribute("title", d.close);
   els.statsClose.setAttribute("aria-label", d.close);
+  els.installClose.setAttribute("title", d.close);
+  els.installClose.setAttribute("aria-label", d.close);
   els.helpBtn.setAttribute("title", d.helpTitle);
   els.helpBtn.setAttribute("aria-label", d.helpTitle);
   els.playgroundBtn.setAttribute("title", d.playgroundTitle);
@@ -1576,6 +1597,16 @@ function closeStats() {
   refreshModalOpen();
 }
 
+function openInstall() {
+  els.installModal.classList.remove("hidden");
+  refreshModalOpen();
+}
+
+function closeInstall() {
+  els.installModal.classList.add("hidden");
+  refreshModalOpen();
+}
+
 function teardownPlayWorker() {
   if (playWorker) {
     playWorker.terminate();
@@ -1825,6 +1856,36 @@ els.statsModal.addEventListener("click", (event) => {
   }
 });
 
+els.installBtn.addEventListener("click", async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    try {
+      await deferredInstallPrompt.userChoice;
+    } catch (e) {
+      // ignore
+    }
+    deferredInstallPrompt = null;
+    return;
+  }
+  openInstall();
+});
+
+els.installClose.addEventListener("click", closeInstall);
+els.installModal.addEventListener("click", (event) => {
+  if (event.target === els.installModal) {
+    closeInstall();
+  }
+});
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+});
+
 els.dailyBtn.addEventListener("click", () => startDaily(false));
 els.mistakesBtn.addEventListener("click", () => startMistakes());
 
@@ -1910,10 +1971,13 @@ document.addEventListener("keydown", (event) => {
   const modalOpen = !els.settingsModal.classList.contains("hidden")
     || !els.helpModal.classList.contains("hidden")
     || !els.setupModal.classList.contains("hidden")
-    || !els.statsModal.classList.contains("hidden");
+    || !els.statsModal.classList.contains("hidden")
+    || !els.installModal.classList.contains("hidden");
 
   if (event.key === "Escape") {
-    if (!els.statsModal.classList.contains("hidden")) {
+    if (!els.installModal.classList.contains("hidden")) {
+      closeInstall();
+    } else if (!els.statsModal.classList.contains("hidden")) {
       closeStats();
     } else if (!els.setupModal.classList.contains("hidden")) {
       closeSetup();
