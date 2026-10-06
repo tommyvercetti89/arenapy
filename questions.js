@@ -920,6 +920,7 @@ s[0] = "A"`,
       code: `print(max("python"))`,
       options: ["'p'", "'y'", "'o'", "'n'"],
       answer: 1,
+      skipAuto: true,
       explanation: {
         tr: `max(), karakterleri ASCII kodlarına göre karşılaştırır. "python" içinde en büyük harf 'y'dir (ASCII 121).`,
         en: `max() compares characters by their ASCII codes. In "python" the largest character is 'y' (ASCII 121).`
@@ -1238,13 +1239,9 @@ print(x[True] + x[False])`,
         print("B")
 print(foo())`,
       q: "screen",
-      options: [
-        { tr: "Önce B, sonra 1", en: "B first, then 1" },
-        { tr: "Önce 1, sonra B", en: "1 first, then B" },
-        { tr: "Sadece 1", en: "Only 1" },
-        ERR
-      ],
+      options: [{ tr: "Önce B, sonra 1", en: "B first, then 1" }, { tr: "Önce 1, sonra B", en: "1 first, then B" }, { tr: "Sadece 1", en: "Only 1" }, ERR],
       answer: 0,
+      skipAuto: true,
       explanation: {
         tr: `finally bloğu return gerçekleşmeden önce çalışır. Önce "B" yazdırılır, ardından dönüş değeri olan 1 ekrana basılır.`,
         en: `The finally block runs before the return completes. It prints "B", then the return value 1 is printed.`
@@ -1358,13 +1355,9 @@ except ZeroDivisionError:
 finally:
     print("Y")`,
       q: "screen",
-      options: [
-        { tr: "Önce X, sonra Y", en: "X first, then Y" },
-        { tr: "Önce Y, sonra X", en: "Y first, then X" },
-        { tr: "Sadece X", en: "Only X" },
-        { tr: "Hata verir, program çöker", en: "Raises an error and the program crashes" }
-      ],
+      options: [{ tr: "Önce X, sonra Y", en: "X first, then Y" }, { tr: "Önce Y, sonra X", en: "Y first, then X" }, { tr: "Sadece X", en: "Only X" }, { tr: "Hata verir, program çöker", en: "Raises an error and the program crashes" }],
       answer: 0,
+      skipAuto: true,
       explanation: {
         tr: `1 / 0 ZeroDivisionError fırlatır; except bloğu "X" yazar, ardından finally bloğu her durumda çalışıp "Y" yazar.`,
         en: `1 / 0 raises a ZeroDivisionError; the except block prints "X", then the finally block always runs and prints "Y".`
@@ -1650,24 +1643,24 @@ print(outer())`,
 };
 
 const TOPIC_LABELS = {
-  variables: { tr: "Değişkenler", en: "Variables" },
-  strings: { tr: "String'ler", en: "Strings" },
-  lists: { tr: "Listeler", en: "Lists" },
-  tuples: { tr: "Demetler", en: "Tuples" },
-  dicts: { tr: "Sözlükler", en: "Dictionaries" },
-  sets: { tr: "Kümeler", en: "Sets" },
-  types: { tr: "Tipler ve Doğruluk", en: "Types and Truthiness" },
-  operators: { tr: "Operatörler", en: "Operators" },
-  floats: { tr: "Ondalık Sayılar", en: "Floats" },
-  conditions: { tr: "Koşullar", en: "Conditions" },
-  loops: { tr: "Döngüler", en: "Loops" },
-  functions: { tr: "Fonksiyonlar", en: "Functions" },
-  scope: { tr: "Kapsam", en: "Scope" },
-  references: { tr: "Referanslar", en: "References" },
-  classes: { tr: "Sınıflar", en: "Classes" },
-  errors: { tr: "Hata Yönetimi", en: "Error Handling" },
-  generators: { tr: "Generator'lar", en: "Generators" },
-  builtins: { tr: "Gömülü Fonksiyonlar", en: "Built-in Functions" }
+  "variables": { tr: "Değişkenler", en: "Variables" },
+  "strings": { tr: "String'ler", en: "Strings" },
+  "lists": { tr: "Listeler", en: "Lists" },
+  "tuples": { tr: "Demetler", en: "Tuples" },
+  "dicts": { tr: "Sözlükler", en: "Dictionaries" },
+  "sets": { tr: "Kümeler", en: "Sets" },
+  "types": { tr: "Tipler ve Doğruluk", en: "Types and Truthiness" },
+  "operators": { tr: "Operatörler", en: "Operators" },
+  "floats": { tr: "Ondalık Sayılar", en: "Floats" },
+  "conditions": { tr: "Koşullar", en: "Conditions" },
+  "loops": { tr: "Döngüler", en: "Loops" },
+  "functions": { tr: "Fonksiyonlar", en: "Functions" },
+  "scope": { tr: "Kapsam", en: "Scope" },
+  "references": { tr: "Referanslar", en: "References" },
+  "classes": { tr: "Sınıflar", en: "Classes" },
+  "errors": { tr: "Hata Yönetimi", en: "Error Handling" },
+  "generators": { tr: "Generator'lar", en: "Generators" },
+  "builtins": { tr: "Gömülü Fonksiyonlar", en: "Built-in Functions" }
 };
 
 const TOPICS = {
