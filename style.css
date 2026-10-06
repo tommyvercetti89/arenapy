@@ -240,7 +240,7 @@ main {
 .hero {
   max-width: 760px;
   margin: 0 auto;
-  padding: 44px 0 8px;
+  padding: 28px 0 6px;
   text-align: center;
 }
 
@@ -250,7 +250,7 @@ main {
   font-size: clamp(36px, 6vw, 60px);
   line-height: 1.04;
   letter-spacing: -0.03em;
-  margin: 24px 0 18px;
+  margin: 14px 0 0;
 }
 
 .hero-meta {
@@ -271,7 +271,7 @@ main {
 
 .section-head {
   text-align: center;
-  margin: 46px 0 22px;
+  margin: 34px 0 20px;
 }
 
 .section-head h2 {
@@ -993,10 +993,10 @@ kbd {
 .home-panel {
   display: grid;
   grid-template-columns: auto minmax(150px, 1fr) auto;
-  gap: 20px;
+  gap: 16px;
   align-items: center;
-  margin-top: 36px;
-  padding: 18px 22px;
+  margin-top: 22px;
+  padding: 15px 20px;
   border: 1px solid var(--border);
   border-radius: 20px;
   background: var(--panel);
@@ -1428,15 +1428,16 @@ kbd {
   }
 
   .hero {
-    padding-top: 26px;
+    padding-top: 16px;
   }
 
   .hero h1 {
-    font-size: clamp(32px, 9vw, 44px);
+    font-size: clamp(30px, 8.5vw, 42px);
+    margin-top: 8px;
   }
 
   .section-head {
-    margin: 34px 0 18px;
+    margin: 26px 0 16px;
   }
 
   .diff-grid {
@@ -1548,17 +1549,36 @@ kbd {
   }
 
   .home-panel {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    padding: 16px;
+    grid-template-columns: auto minmax(84px, 1fr) auto;
+    gap: 11px;
+    padding: 13px 14px;
+    margin-top: 16px;
   }
 
   .home-panel-xp {
-    grid-column: 1 / -1;
+    grid-column: auto;
+  }
+
+  .home-panel-value {
+    font-size: 22px;
+  }
+
+  .home-panel-label {
+    font-size: 10.5px;
+  }
+
+  .home-panel-sub {
+    font-size: 11px;
+  }
+
+  .home-panel-actions {
+    gap: 8px;
   }
 
   .home-panel-actions .btn {
     flex: 1 1 auto;
+    font-size: 13px;
+    padding: 8px 12px;
   }
 
   .select {
@@ -1597,7 +1617,16 @@ kbd {
 
 @media (max-width: 400px) {
   .hero h1 {
-    font-size: clamp(30px, 10vw, 38px);
+    font-size: clamp(28px, 10vw, 36px);
+  }
+
+  .home-panel {
+    gap: 9px;
+    padding: 11px 12px;
+  }
+
+  .home-panel-value {
+    font-size: 20px;
   }
 
   .code {
