@@ -1085,7 +1085,9 @@ kbd {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  min-height: 104px;
   padding: 16px 14px;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -1662,7 +1664,8 @@ kbd {
   }
 
   .mode-tab {
-    padding: 13px 10px;
+    min-height: 88px;
+    padding: 12px 10px;
   }
 
   .mode-tab-title {

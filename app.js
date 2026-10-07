@@ -2339,6 +2339,23 @@ showScreen("home");
 
 if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    navigator.serviceWorker.register("sw.js").then((registration) => {
+      registration.addEventListener("updatefound", () => {
+        const installing = registration.installing;
+        if (!installing) {
+          return;
+        }
+        installing.addEventListener("statechange", () => {
+          if (installing.state === "activated" && navigator.serviceWorker.controller) {
+            if (!sessionStorage.getItem("arenapy:reloaded")) {
+              sessionStorage.setItem("arenapy:reloaded", "1");
+              window.location.reload();
+            } else {
+              sessionStorage.removeItem("arenapy:reloaded");
+            }
+          }
+        });
+      });
+    }).catch(() => {});
   });
 }
