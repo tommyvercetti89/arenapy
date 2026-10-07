@@ -1402,6 +1402,36 @@ kbd {
   line-height: 1.7;
 }
 
+.help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.help-item {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.help-name {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.help-item p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
 .modal-meta {
   justify-content: flex-start;
   margin-top: 18px;
@@ -1621,6 +1651,18 @@ kbd {
     border-radius: 22px 22px 0 0;
     border-bottom: 0;
     padding: 20px 18px max(16px, env(safe-area-inset-bottom));
+  }
+
+  #confirmModal {
+    align-items: center;
+    padding: 20px;
+  }
+
+  #confirmModal .modal {
+    max-width: 380px;
+    border-radius: 22px;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 22px 20px;
   }
 
   .setting-row {

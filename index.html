@@ -420,10 +420,32 @@
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
-      <p class="modal-text" data-i18n="heroText">Her soruda küçük bir Python kodu var. Çalıştırınca ne olacağını bul, mantığını konuştur. Yanlış yapsan da sorun değil, doğru cevabı ve detaylı açıklamasını anında göreceksin.</p>
-      <p class="modal-text" data-i18n="homeSectionSub">Sorular her seferinde karıştırılır, her deneme farklı bir testtir.</p>
+      <p class="modal-text" data-i18n="helpIntro">ArenaPy, Python mantığını test eden bir oyun. İşte tüm modlar ve özellikler:</p>
+      <div class="help-list">
+        <div class="help-item">
+          <span class="help-name" data-i18n="quizBadge">QUIZ MODU</span>
+          <p data-i18n="helpQuiz">Kodun çıktısını tahmin et. Seviye ve konu seç; modu (klasik/sınav), soru sayısını ve süreyi ayarla.</p>
+        </div>
+        <div class="help-item">
+          <span class="help-name" data-i18n="debugBadge">DEBUGGING MODU</span>
+          <p data-i18n="helpDebug">Kodda kasıtlı bir hata var. Doğru hatayı şıklardan bul; cevaptan sonra hatanın nedeni ve çözümü gösterilir.</p>
+        </div>
+        <div class="help-item">
+          <span class="help-name" data-i18n="dailyChallenge">Günlük Meydan Okuma</span>
+          <p data-i18n="helpDaily">Herkes aynı 10 soruyu çözer, günde bir kez. Seriyi büyütmek için her gün uğra.</p>
+        </div>
+        <div class="help-item">
+          <span class="help-name" data-i18n="helpProgressName">İlerleme ve Rozetler</span>
+          <p data-i18n="helpProgress">Doğru cevaplar XP kazandırır, seviye atlarsın. Rozetler açılır; yanlışların "Yanlışlarımı Çalış" ile tekrar sorulur.</p>
+        </div>
+        <div class="help-item">
+          <span class="help-name" data-i18n="helpCodeName">Kod Modu</span>
+          <p data-i18n="helpCode">Üst bardaki kod simgesiyle kendi Python kodunu tarayıcında çalıştırabilirsin. İzole alanda çalışır; ağ erişimi kapalıdır.</p>
+        </div>
+      </div>
       <div class="hero-meta modal-meta">
         <span id="heroMetaPool"><b>0</b> soruluk havuz</span>
+        <span id="heroMetaDebug"><b>0</b> debug sorusu</span>
         <span id="heroMetaPerRound">Test başına <b>10</b> soru</span>
         <span data-i18n="heroMetaKbd">A–D klavye desteği</span>
       </div>

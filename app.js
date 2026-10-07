@@ -40,6 +40,15 @@ const I18N = {
     confirmExitText: "Test ilerlemen kaydedilmeyecek. Emin misin?",
     confirmStay: "Devam Et",
     confirmExit: "Çık",
+    helpIntro: "ArenaPy, Python mantığını test eden bir oyun. İşte tüm modlar ve özellikler:",
+    helpQuiz: "Kodun çıktısını tahmin et. Seviye ve konu seç; modu (klasik/sınav), soru sayısını ve süreyi ayarla.",
+    helpDebug: "Kodda kasıtlı bir hata var. Doğru hatayı şıklardan bul; cevaptan sonra hatanın nedeni ve çözümü gösterilir.",
+    helpDaily: "Herkes aynı 10 soruyu çözer, günde bir kez. Seriyi büyütmek için her gün uğra.",
+    helpProgressName: "İlerleme ve Rozetler",
+    helpProgress: "Doğru cevaplar XP kazandırır, seviye atlarsın. Rozetler açılır; yanlışların \"Yanlışlarımı Çalış\" ile tekrar sorulur.",
+    helpCodeName: "Kod Modu",
+    helpCode: "Üst bardaki kod simgesiyle kendi Python kodunu tarayıcında çalıştırabilirsin. İzole alanda çalışır; ağ erişimi kapalıdır.",
+    heroMetaDebug: "<b>{n}</b> debug sorusu",
     kbdHint: "Klavye: <kbd>A</kbd>–<kbd>D</kbd> veya <kbd>1</kbd>–<kbd>4</kbd> ile cevapla, <kbd>Enter</kbd> ile devam et",
     reviewTitle: "Yanlışlarını incele",
     reviewSub: "Doğru cevaplar ve açıklamaları burada.",
@@ -200,6 +209,15 @@ const I18N = {
     confirmExitText: "Your test progress will not be saved. Are you sure?",
     confirmStay: "Keep Going",
     confirmExit: "Quit",
+    helpIntro: "ArenaPy is a game that tests your Python logic. Here are all the modes and features:",
+    helpQuiz: "Predict the output of the code. Pick a level and topic; set the mode (classic/exam), question count and time.",
+    helpDebug: "The code contains an intentional bug. Find the correct one; after answering you see the cause and the fix.",
+    helpDaily: "Everyone solves the same 10 questions, once a day. Come back daily to grow your streak.",
+    helpProgressName: "Progress and Badges",
+    helpProgress: "Correct answers earn XP and level you up. Unlock badges; your mistakes come back with \"Practice My Mistakes\".",
+    helpCodeName: "Code Mode",
+    helpCode: "Run your own Python code in the browser via the code icon in the top bar. It runs in an isolated sandbox with no network access.",
+    heroMetaDebug: "<b>{n}</b> debug questions",
     kbdHint: "Keyboard: answer with <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd>, continue with <kbd>Enter</kbd>",
     reviewTitle: "Review your mistakes",
     reviewSub: "The correct answers and explanations are here.",
@@ -343,6 +361,7 @@ const PY_SPECIALS = new Set(["self", "cls"]);
 const els = {
   diffGrid: document.getElementById("diffGrid"),
   heroMetaPool: document.getElementById("heroMetaPool"),
+  heroMetaDebug: document.getElementById("heroMetaDebug"),
   heroMetaPerRound: document.getElementById("heroMetaPerRound"),
   screenHome: document.getElementById("screenHome"),
   screenQuiz: document.getElementById("screenQuiz"),
@@ -648,6 +667,13 @@ function totalQuestions() {
   return ORDER.reduce((sum, key) => sum + (QUESTIONS[key] || []).length, 0);
 }
 
+function totalDebugQuestions() {
+  if (typeof DEBUG_QUESTIONS === "undefined") {
+    return 0;
+  }
+  return ORDER.reduce((sum, key) => sum + (DEBUG_QUESTIONS[key] || []).length, 0);
+}
+
 function getBest(difficulty) {
   try {
     return Number(localStorage.getItem("arenapy:best:" + difficulty)) || 0;
@@ -884,6 +910,7 @@ function applyLanguage(lang) {
   });
 
   els.heroMetaPool.innerHTML = fmt(d.heroMetaPool, { n: totalQuestions() });
+  els.heroMetaDebug.innerHTML = fmt(d.heroMetaDebug, { n: totalDebugQuestions() });
   els.heroMetaPerRound.innerHTML = fmt(d.heroMetaPerRound, { n: QUESTIONS_PER_ROUND });
   els.kbdHint.innerHTML = d.kbdHint;
   els.settingsClose.setAttribute("title", d.close);
