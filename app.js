@@ -36,6 +36,10 @@ const I18N = {
     quizTabSub: "Kod çıktısı soruları",
     debugTabSub: "Kasıtlı hataları bul",
     debugSectionTitle: "Debug seviyesi seç",
+    confirmExitTitle: "Testten çıkılsın mı?",
+    confirmExitText: "Test ilerlemen kaydedilmeyecek. Emin misin?",
+    confirmStay: "Devam Et",
+    confirmExit: "Çık",
     kbdHint: "Klavye: <kbd>A</kbd>–<kbd>D</kbd> veya <kbd>1</kbd>–<kbd>4</kbd> ile cevapla, <kbd>Enter</kbd> ile devam et",
     reviewTitle: "Yanlışlarını incele",
     reviewSub: "Doğru cevaplar ve açıklamaları burada.",
@@ -192,6 +196,10 @@ const I18N = {
     quizTabSub: "Code output questions",
     debugTabSub: "Find the bugs",
     debugSectionTitle: "Choose a debug level",
+    confirmExitTitle: "Quit the test?",
+    confirmExitText: "Your test progress will not be saved. Are you sure?",
+    confirmStay: "Keep Going",
+    confirmExit: "Quit",
     kbdHint: "Keyboard: answer with <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd>, continue with <kbd>Enter</kbd>",
     reviewTitle: "Review your mistakes",
     reviewSub: "The correct answers and explanations are here.",
@@ -440,6 +448,9 @@ const els = {
   debugTime5Btn: document.getElementById("debugTime5Btn"),
   debugTime10Btn: document.getElementById("debugTime10Btn"),
   debugStartBtn: document.getElementById("debugStartBtn"),
+  confirmModal: document.getElementById("confirmModal"),
+  confirmStayBtn: document.getElementById("confirmStayBtn"),
+  confirmExitBtn: document.getElementById("confirmExitBtn"),
   playgroundBtn: document.getElementById("playgroundBtn"),
   playBackBtn: document.getElementById("playBackBtn"),
   playEditor: document.getElementById("playEditor"),
@@ -455,7 +466,7 @@ const state = {
   theme: "dark",
   setup: { ...DEFAULT_SETUP },
   debugSetup: { ...DEBUG_DEFAULT_SETUP },
-  homeMode: "quiz",
+  homeMode: null,
   pendingDifficulty: null,
   isDebug: false,
   debugLevel: null,
@@ -711,30 +722,16 @@ function saveDebugSetup() {
   }
 }
 
-function getSavedHomeMode() {
-  try {
-    const value = localStorage.getItem("arenapy:homemode");
-    return value === "debug" ? "debug" : "quiz";
-  } catch (e) {
-    return "quiz";
-  }
-}
-
-function saveHomeMode(mode) {
-  try {
-    localStorage.setItem("arenapy:homemode", mode);
-  } catch (e) {
-    return;
-  }
-}
-
-function setHomeMode(mode) {
-  state.homeMode = mode === "debug" ? "debug" : "quiz";
-  saveHomeMode(state.homeMode);
+function applyHomeMode() {
   els.modeTabQuiz.classList.toggle("active", state.homeMode === "quiz");
   els.modeTabDebug.classList.toggle("active", state.homeMode === "debug");
   els.quizSection.classList.toggle("hidden", state.homeMode !== "quiz");
   els.debugSection.classList.toggle("hidden", state.homeMode !== "debug");
+}
+
+function toggleHomeMode(mode) {
+  state.homeMode = state.homeMode === mode ? null : mode;
+  applyHomeMode();
 }
 
 function getSavedSetup() {
@@ -866,7 +863,8 @@ function refreshModalOpen() {
     || !els.setupModal.classList.contains("hidden")
     || !els.statsModal.classList.contains("hidden")
     || !els.installModal.classList.contains("hidden")
-    || !els.debugModal.classList.contains("hidden");
+    || !els.debugModal.classList.contains("hidden")
+    || !els.confirmModal.classList.contains("hidden");
   document.body.classList.toggle("modal-open", open);
 }
 
@@ -1048,7 +1046,7 @@ function renderHome() {
   });
 
   renderDebugGrid();
-  setHomeMode(state.homeMode);
+  applyHomeMode();
   renderHomePanel();
 }
 
@@ -1178,6 +1176,16 @@ function renderDebugSetupControls() {
 
   const count = buildDebugPool(level).length;
   els.debugPoolLabel.textContent = `${d.diff[level].label} · ${fmt(d.questionCount, { n: count })}`;
+}
+
+function openConfirmExit() {
+  els.confirmModal.classList.remove("hidden");
+  refreshModalOpen();
+}
+
+function closeConfirmExit() {
+  els.confirmModal.classList.add("hidden");
+  refreshModalOpen();
 }
 
 function openDebugSetup() {
@@ -2077,8 +2085,20 @@ function showSettingsFeedback(message) {
   }, 2400);
 }
 
-els.brandHome.addEventListener("click", goHome);
-els.quizBackBtn.addEventListener("click", goHome);
+els.brandHome.addEventListener("click", () => {
+  if (currentScreen === "quiz") {
+    openConfirmExit();
+    return;
+  }
+  goHome();
+});
+els.quizBackBtn.addEventListener("click", () => {
+  if (currentScreen === "quiz") {
+    openConfirmExit();
+    return;
+  }
+  goHome();
+});
 els.playBackBtn.addEventListener("click", () => {
   if (playRunning) {
     stopPlayground();
@@ -2150,8 +2170,8 @@ els.installModal.addEventListener("click", (event) => {
   }
 });
 
-els.modeTabQuiz.addEventListener("click", () => setHomeMode("quiz"));
-els.modeTabDebug.addEventListener("click", () => setHomeMode("debug"));
+els.modeTabQuiz.addEventListener("click", () => toggleHomeMode("quiz"));
+els.modeTabDebug.addEventListener("click", () => toggleHomeMode("debug"));
 els.debugClose.addEventListener("click", closeDebugSetup);
 els.debugModal.addEventListener("click", (event) => {
   if (event.target === els.debugModal) {
@@ -2186,6 +2206,17 @@ els.debugStartBtn.addEventListener("click", () => {
   const config = { ...state.debugSetup };
   closeDebugSetup();
   startDebugQuiz(config);
+});
+
+els.confirmStayBtn.addEventListener("click", closeConfirmExit);
+els.confirmExitBtn.addEventListener("click", () => {
+  closeConfirmExit();
+  goHome();
+});
+els.confirmModal.addEventListener("click", (event) => {
+  if (event.target === els.confirmModal) {
+    closeConfirmExit();
+  }
 });
 
 window.addEventListener("beforeinstallprompt", (event) => {
@@ -2284,10 +2315,13 @@ document.addEventListener("keydown", (event) => {
     || !els.setupModal.classList.contains("hidden")
     || !els.statsModal.classList.contains("hidden")
     || !els.installModal.classList.contains("hidden")
-    || !els.debugModal.classList.contains("hidden");
+    || !els.debugModal.classList.contains("hidden")
+    || !els.confirmModal.classList.contains("hidden");
 
   if (event.key === "Escape") {
-    if (!els.debugModal.classList.contains("hidden")) {
+    if (!els.confirmModal.classList.contains("hidden")) {
+      closeConfirmExit();
+    } else if (!els.debugModal.classList.contains("hidden")) {
       closeDebugSetup();
     } else if (!els.installModal.classList.contains("hidden")) {
       closeInstall();
@@ -2332,7 +2366,6 @@ document.addEventListener("keydown", (event) => {
 state.progress = getProgress();
 state.setup = getSavedSetup();
 state.debugSetup = getSavedDebugSetup();
-state.homeMode = getSavedHomeMode();
 applyTheme(getSavedTheme() || "dark");
 applyLanguage(getSavedLang() || "tr");
 showScreen("home");
