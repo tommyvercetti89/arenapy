@@ -82,7 +82,20 @@
         </div>
       </div>
 
+      <button class="mode-card" id="debugCard" type="button">
+        <span class="mode-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.88 1.88"></path><path d="M14.12 3.88 16 2"></path><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"></path><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"></path><path d="M12 20v-9"></path><path d="M6.53 9C4.6 8.8 3 7.1 3 5"></path><path d="M6 13H2"></path><path d="M3 21c0-2.1 1.7-3.9 3.8-4"></path><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"></path><path d="M22 13h-4"></path><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"></path></svg>
+        </span>
+        <span class="mode-card-body">
+          <span class="mode-badge" data-i18n="debugBadge">DEBUGGING MODU</span>
+          <h3 data-i18n="debugMode">Debugging</h3>
+          <p data-i18n="debugDesc">Kodlardaki kasıtlı hataları bul</p>
+        </span>
+        <span class="mode-card-arrow" aria-hidden="true">→</span>
+      </button>
+
       <div class="section-head">
+        <span class="mode-badge" data-i18n="quizBadge">QUIZ MODU</span>
         <h2 data-i18n="homeSectionTitle">Zorluk seviyesi seç</h2>
       </div>
 
@@ -214,6 +227,69 @@
   <footer class="footer container">
     <p data-i18n="footerText">ArenaPy · mantık sorularıyla Python pratiği.</p>
   </footer>
+
+  <div class="modal-backdrop hidden" id="debugModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="debugTitle">
+      <div class="modal-head">
+        <h3 id="debugTitle" data-i18n="debugSetupTitle">Debugging Testi</h3>
+        <button class="icon-btn" id="debugClose" type="button" title="Kapat" aria-label="Kapat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <p class="modal-text" id="debugPoolLabel">Başlangıç · 10 soru</p>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label" data-i18n="setupLevel">Seviye</span>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" id="debugLvlBeginner" type="button">Başlangıç</button>
+          <button class="seg-btn" id="debugLvlIntermediate" type="button">Orta</button>
+          <button class="seg-btn" id="debugLvlAdvanced" type="button">İleri</button>
+          <button class="seg-btn" id="debugLvlExpert" type="button">Uzman</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label" data-i18n="setupMode">Mod</span>
+          <span class="setting-desc" id="debugModeDesc">Her sorudan sonra doğru cevabı ve açıklamayı görürsün.</span>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" id="debugModeClassicBtn" type="button" data-i18n="modeClassic">Klasik</button>
+          <button class="seg-btn" id="debugModeExamBtn" type="button" data-i18n="modeExam">Sınav</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label" data-i18n="setupCount">Soru Sayısı</span>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn" id="debugCount5Btn" type="button">5</button>
+          <button class="seg-btn active" id="debugCount10Btn" type="button">10</button>
+          <button class="seg-btn" id="debugCount15Btn" type="button">15</button>
+          <button class="seg-btn" id="debugCountAllBtn" type="button" data-i18n="countAll">Tümü</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label" data-i18n="setupTime">Süre</span>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" id="debugTimeOffBtn" type="button" data-i18n="timeOff">Kapalı</button>
+          <button class="seg-btn" id="debugTime2Btn" type="button" data-i18n="time2">2 dk</button>
+          <button class="seg-btn" id="debugTime5Btn" type="button" data-i18n="time5">5 dk</button>
+          <button class="seg-btn" id="debugTime10Btn" type="button" data-i18n="time10">10 dk</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="debugStartBtn" type="button" data-i18n="startTest">Teste Başla</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop hidden" id="installModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
@@ -388,6 +464,7 @@
   </div>
 
   <script src="questions.js" defer></script>
+  <script src="debug_questions.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

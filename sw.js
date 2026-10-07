@@ -1,4 +1,4 @@
-const CACHE = "arenapy-v9";
+const CACHE = "arenapy-v10";
 
 const ASSETS = [
   "./",
@@ -6,6 +6,7 @@ const ASSETS = [
   "./style.css",
   "./app.js",
   "./questions.js",
+  "./debug_questions.js",
   "./playground-worker.js",
   "./manifest.webmanifest",
   "./arena.png",

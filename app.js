@@ -2,11 +2,12 @@ const QUESTIONS_PER_ROUND = 10;
 const XP_PER_LEVEL = 250;
 const PLAY_TIMEOUT_MS = 10000;
 const DEFAULT_SETUP = { mode: "classic", count: 10, time: 0, topic: "all" };
+const DEBUG_DEFAULT_SETUP = { level: "beginner", mode: "classic", count: 10, time: 0 };
 const VALID_COUNTS = [5, 10, 15, "all"];
 const VALID_TIMES = [0, 120, 300, 600];
 const ORDER = ["beginner", "intermediate", "advanced", "expert"];
 const CARD_KEYS = ["beginner", "intermediate", "advanced", "expert", "mixed"];
-const BADGE_ORDER = ["first_step", "sharp_eye", "expert_ace", "century", "five_hundred", "streak_3", "streak_7", "timed_hero", "exam_master", "daily_done", "mistake_fixer", "level_5"];
+const BADGE_ORDER = ["first_step", "sharp_eye", "expert_ace", "century", "five_hundred", "streak_3", "streak_7", "timed_hero", "exam_master", "daily_done", "mistake_fixer", "debug_first", "debug_perfect", "debug_expert", "level_5"];
 const LETTERS = ["A", "B", "C", "D"];
 const RING_CIRC = 2 * Math.PI * 86;
 
@@ -24,6 +25,14 @@ const I18N = {
     homeSectionTitle: "Zorluk seviyesi seç",
     homeSectionSub: "Sorular her seferinde karıştırılır, her deneme farklı bir testtir.",
     quizBack: "← Seviye Seç",
+    quizBadge: "QUIZ MODU",
+    debugBadge: "DEBUGGING MODU",
+    debugMode: "Debugging",
+    debugDesc: "Kodlardaki kasıtlı hataları bul",
+    debugSetupTitle: "Debugging Testi",
+    setupLevel: "Seviye",
+    qDebug: "Bu koddaki hata nedir?",
+    debugModeShort: "Debug",
     kbdHint: "Klavye: <kbd>A</kbd>–<kbd>D</kbd> veya <kbd>1</kbd>–<kbd>4</kbd> ile cevapla, <kbd>Enter</kbd> ile devam et",
     reviewTitle: "Yanlışlarını incele",
     reviewSub: "Doğru cevaplar ve açıklamaları burada.",
@@ -150,6 +159,9 @@ const I18N = {
       exam_master: { name: "Sınav Ustası", desc: "Sınav modunda %80+ yap" },
       daily_done: { name: "Günlük Görev", desc: "Günlük meydan okumayı bitir" },
       mistake_fixer: { name: "Hata Avcısı", desc: "Yanlışlarım testini %80+ ile bitir" },
+      debug_first: { name: "İlk Debug", desc: "İlk debugging testini tamamla" },
+      debug_perfect: { name: "Kusursuz Dedektif", desc: "Bir debug testini %100 ile bitir" },
+      debug_expert: { name: "Kod Dedektifi", desc: "Uzman debug seviyesinde %100 yap" },
       level_5: { name: "Yıldız Oyuncu", desc: "5. seviyeye ulaş" }
     }
   },
@@ -166,6 +178,14 @@ const I18N = {
     homeSectionTitle: "Choose a difficulty",
     homeSectionSub: "Questions are shuffled every time, each attempt is a different test.",
     quizBack: "← Choose Level",
+    quizBadge: "QUIZ MODE",
+    debugBadge: "DEBUGGING MODE",
+    debugMode: "Debugging",
+    debugDesc: "Find the intentional bugs in the code",
+    debugSetupTitle: "Debugging Test",
+    setupLevel: "Level",
+    qDebug: "What is the bug in this code?",
+    debugModeShort: "Debug",
     kbdHint: "Keyboard: answer with <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd>, continue with <kbd>Enter</kbd>",
     reviewTitle: "Review your mistakes",
     reviewSub: "The correct answers and explanations are here.",
@@ -292,6 +312,9 @@ const I18N = {
       exam_master: { name: "Exam Master", desc: "Score 80%+ in exam mode" },
       daily_done: { name: "Daily Duty", desc: "Complete a daily challenge" },
       mistake_fixer: { name: "Mistake Fixer", desc: "Finish a mistakes test with 80%+" },
+      debug_first: { name: "First Debug", desc: "Complete your first debugging test" },
+      debug_perfect: { name: "Perfect Detective", desc: "Finish a debugging test with 100%" },
+      debug_expert: { name: "Code Detective", desc: "Score 100% in Expert debugging" },
       level_5: { name: "Star Player", desc: "Reach level 5" }
     }
   }
@@ -387,6 +410,26 @@ const els = {
   installBtn: document.getElementById("installBtn"),
   installModal: document.getElementById("installModal"),
   installClose: document.getElementById("installClose"),
+  debugCard: document.getElementById("debugCard"),
+  debugModal: document.getElementById("debugModal"),
+  debugClose: document.getElementById("debugClose"),
+  debugPoolLabel: document.getElementById("debugPoolLabel"),
+  debugModeDesc: document.getElementById("debugModeDesc"),
+  debugLvlBeginner: document.getElementById("debugLvlBeginner"),
+  debugLvlIntermediate: document.getElementById("debugLvlIntermediate"),
+  debugLvlAdvanced: document.getElementById("debugLvlAdvanced"),
+  debugLvlExpert: document.getElementById("debugLvlExpert"),
+  debugModeClassicBtn: document.getElementById("debugModeClassicBtn"),
+  debugModeExamBtn: document.getElementById("debugModeExamBtn"),
+  debugCount5Btn: document.getElementById("debugCount5Btn"),
+  debugCount10Btn: document.getElementById("debugCount10Btn"),
+  debugCount15Btn: document.getElementById("debugCount15Btn"),
+  debugCountAllBtn: document.getElementById("debugCountAllBtn"),
+  debugTimeOffBtn: document.getElementById("debugTimeOffBtn"),
+  debugTime2Btn: document.getElementById("debugTime2Btn"),
+  debugTime5Btn: document.getElementById("debugTime5Btn"),
+  debugTime10Btn: document.getElementById("debugTime10Btn"),
+  debugStartBtn: document.getElementById("debugStartBtn"),
   playgroundBtn: document.getElementById("playgroundBtn"),
   playBackBtn: document.getElementById("playBackBtn"),
   playEditor: document.getElementById("playEditor"),
@@ -401,7 +444,10 @@ const state = {
   lang: "tr",
   theme: "dark",
   setup: { ...DEFAULT_SETUP },
+  debugSetup: { ...DEBUG_DEFAULT_SETUP },
   pendingDifficulty: null,
+  isDebug: false,
+  debugLevel: null,
   lastConfig: null,
   difficulty: null,
   track: null,
@@ -552,6 +598,9 @@ function highlightPython(code) {
 
 function localizedQuestion(q) {
   const d = dict();
+  if (q.isDebug) {
+    return d.qDebug;
+  }
   if (q.q === "run") {
     return d.qRun;
   }
@@ -620,6 +669,32 @@ function getSavedTheme() {
 function saveTheme(theme) {
   try {
     localStorage.setItem("arenapy:theme", theme);
+  } catch (e) {
+    return;
+  }
+}
+
+function getSavedDebugSetup() {
+  try {
+    const raw = localStorage.getItem("arenapy:debugsetup");
+    if (!raw) {
+      return { ...DEBUG_DEFAULT_SETUP };
+    }
+    const parsed = JSON.parse(raw);
+    return {
+      level: ORDER.includes(parsed.level) ? parsed.level : DEBUG_DEFAULT_SETUP.level,
+      mode: parsed.mode === "exam" ? "exam" : "classic",
+      count: VALID_COUNTS.includes(parsed.count) ? parsed.count : DEBUG_DEFAULT_SETUP.count,
+      time: VALID_TIMES.includes(parsed.time) ? parsed.time : DEBUG_DEFAULT_SETUP.time
+    };
+  } catch (e) {
+    return { ...DEBUG_DEFAULT_SETUP };
+  }
+}
+
+function saveDebugSetup() {
+  try {
+    localStorage.setItem("arenapy:debugsetup", JSON.stringify(state.debugSetup));
   } catch (e) {
     return;
   }
@@ -753,7 +828,8 @@ function refreshModalOpen() {
     || !els.helpModal.classList.contains("hidden")
     || !els.setupModal.classList.contains("hidden")
     || !els.statsModal.classList.contains("hidden")
-    || !els.installModal.classList.contains("hidden");
+    || !els.installModal.classList.contains("hidden")
+    || !els.debugModal.classList.contains("hidden");
   document.body.classList.toggle("modal-open", open);
 }
 
@@ -785,6 +861,8 @@ function applyLanguage(lang) {
   els.statsClose.setAttribute("aria-label", d.close);
   els.installClose.setAttribute("title", d.close);
   els.installClose.setAttribute("aria-label", d.close);
+  els.debugClose.setAttribute("title", d.close);
+  els.debugClose.setAttribute("aria-label", d.close);
   els.helpBtn.setAttribute("title", d.helpTitle);
   els.helpBtn.setAttribute("aria-label", d.helpTitle);
   els.playgroundBtn.setAttribute("title", d.playgroundTitle);
@@ -794,6 +872,7 @@ function applyLanguage(lang) {
   els.langEnBtn.classList.toggle("active", lang === "en");
 
   renderSetupControls();
+  renderDebugSetupControls();
   renderHomePanel();
   if (!els.statsModal.classList.contains("hidden")) {
     renderStats();
@@ -836,6 +915,24 @@ function buildPool(difficulty, topic) {
     return pool.filter((q) => q.topic === topic);
   }
   return pool;
+}
+
+function buildDebugPool(level) {
+  if (typeof DEBUG_QUESTIONS === "undefined") {
+    return [];
+  }
+  return (DEBUG_QUESTIONS[level] || []).map((q, idx) => ({
+    ...q,
+    source: "debug",
+    ref: "debug:" + level + ":" + idx,
+    topic: (typeof DEBUG_TOPICS !== "undefined" && (DEBUG_TOPICS[level] || [])[idx]) || "builtins",
+    isDebug: true,
+    debugLevel: level
+  }));
+}
+
+function buildAllDebugPool() {
+  return ORDER.flatMap((level) => buildDebugPool(level));
 }
 
 function makeQueue(pool, count, rng, seenKey) {
@@ -983,6 +1080,47 @@ function closeSetup() {
   refreshModalOpen();
 }
 
+function renderDebugSetupControls() {
+  const d = dict();
+  const level = state.debugSetup.level;
+
+  els.debugLvlBeginner.textContent = d.diff.beginner.label;
+  els.debugLvlIntermediate.textContent = d.diff.intermediate.label;
+  els.debugLvlAdvanced.textContent = d.diff.advanced.label;
+  els.debugLvlExpert.textContent = d.diff.expert.label;
+
+  els.debugLvlBeginner.classList.toggle("active", level === "beginner");
+  els.debugLvlIntermediate.classList.toggle("active", level === "intermediate");
+  els.debugLvlAdvanced.classList.toggle("active", level === "advanced");
+  els.debugLvlExpert.classList.toggle("active", level === "expert");
+
+  els.debugModeClassicBtn.classList.toggle("active", state.debugSetup.mode === "classic");
+  els.debugModeExamBtn.classList.toggle("active", state.debugSetup.mode === "exam");
+  els.debugCount5Btn.classList.toggle("active", state.debugSetup.count === 5);
+  els.debugCount10Btn.classList.toggle("active", state.debugSetup.count === 10);
+  els.debugCount15Btn.classList.toggle("active", state.debugSetup.count === 15);
+  els.debugCountAllBtn.classList.toggle("active", state.debugSetup.count === "all");
+  els.debugTimeOffBtn.classList.toggle("active", state.debugSetup.time === 0);
+  els.debugTime2Btn.classList.toggle("active", state.debugSetup.time === 120);
+  els.debugTime5Btn.classList.toggle("active", state.debugSetup.time === 300);
+  els.debugTime10Btn.classList.toggle("active", state.debugSetup.time === 600);
+  els.debugModeDesc.textContent = state.debugSetup.mode === "exam" ? d.modeExamDesc : d.modeClassicDesc;
+
+  const count = buildDebugPool(level).length;
+  els.debugPoolLabel.textContent = `${d.diff[level].label} · ${fmt(d.questionCount, { n: count })}`;
+}
+
+function openDebugSetup() {
+  renderDebugSetupControls();
+  els.debugModal.classList.remove("hidden");
+  refreshModalOpen();
+}
+
+function closeDebugSetup() {
+  els.debugModal.classList.add("hidden");
+  refreshModalOpen();
+}
+
 function startSession(pool, config, meta) {
   if (!pool.length) {
     return;
@@ -993,6 +1131,8 @@ function startSession(pool, config, meta) {
   state.track = meta.track || meta.difficulty;
   state.isDaily = Boolean(meta.daily);
   state.isMistakes = Boolean(meta.mistakes);
+  state.isDebug = Boolean(meta.debugLevel);
+  state.debugLevel = meta.debugLevel || null;
   state.lastSession = meta.retry || null;
   state.lastNewBadges = [];
   state.mode = state.config.mode === "exam" ? "exam" : "classic";
@@ -1035,6 +1175,22 @@ function startQuiz(difficulty, config) {
   });
 }
 
+function startDebugQuiz(config) {
+  const conf = { ...DEBUG_DEFAULT_SETUP, ...(config || {}) };
+  const pool = buildDebugPool(conf.level);
+  if (!pool.length) {
+    return;
+  }
+  startSession(pool, { mode: conf.mode, count: conf.count, time: conf.time, topic: "all" }, {
+    difficulty: "debug",
+    track: "debug",
+    debugLevel: conf.level,
+    seenKey: "debug:" + conf.level,
+    chipLabel: dict().debugMode,
+    retry: () => startDebugQuiz(conf)
+  });
+}
+
 function startDaily(force) {
   if (!force && isDailyDone()) {
     return;
@@ -1058,7 +1214,7 @@ function startMistakes() {
   if (!refs.length) {
     return;
   }
-  const all = buildPool("mixed", "all");
+  const all = buildPool("mixed", "all").concat(buildAllDebugPool());
   const byRef = new Map(all.map((q) => [q.ref, q]));
   const pool = refs
     .map((ref) => byRef.get(ref))
@@ -1384,6 +1540,15 @@ function evaluateBadges(p, percent) {
   if (state.isMistakes && percent >= 80) {
     unlock("mistake_fixer");
   }
+  if (state.isDebug) {
+    unlock("debug_first");
+    if (percent === 100 && total >= 5) {
+      unlock("debug_perfect");
+    }
+    if (percent === 100 && state.debugLevel === "expert") {
+      unlock("debug_expert");
+    }
+  }
   if (levelFromXp(p.xp) >= 5) {
     unlock("level_5");
   }
@@ -1491,7 +1656,9 @@ function renderResult(newBadges) {
     ? d.dailyChip
     : state.difficulty === "mistakes"
       ? d.mistakesChip
-      : d.diff[state.difficulty].label;
+      : state.difficulty === "debug"
+        ? d.debugModeShort
+        : d.diff[state.difficulty].label;
   els.ringScore.textContent = `${state.correctCount} / ${total}`;
 
   let tier;
@@ -1577,10 +1744,11 @@ function renderStats() {
   const xpPct = Math.round((inLevel / XP_PER_LEVEL) * 100);
   const accuracy = p.totals.a ? Math.round((p.totals.c / p.totals.a) * 100) : 0;
 
-  const diffRows = ORDER.map((key) => {
+  const diffRows = ORDER.concat(["debug"]).map((key) => {
     const stats = p.byDiff[key] || { a: 0, c: 0 };
     const value = stats.a ? `${stats.c}/${stats.a} · %${Math.round((stats.c / stats.a) * 100)}` : "-";
-    return `<div class="stat-row"><span class="stat-row-label">${esc(d.diff[key].label)}</span><span class="stat-row-value">${value}</span></div>`;
+    const label = key === "debug" ? d.debugModeShort : d.diff[key].label;
+    return `<div class="stat-row"><span class="stat-row-label">${esc(label)}</span><span class="stat-row-value">${value}</span></div>`;
   }).join("");
 
   const weak = Object.keys(p.byTopic)
@@ -1912,6 +2080,43 @@ els.installModal.addEventListener("click", (event) => {
   }
 });
 
+els.debugCard.addEventListener("click", openDebugSetup);
+els.debugClose.addEventListener("click", closeDebugSetup);
+els.debugModal.addEventListener("click", (event) => {
+  if (event.target === els.debugModal) {
+    closeDebugSetup();
+  }
+});
+
+function bindDebugChoice(button, key, value) {
+  button.addEventListener("click", () => {
+    state.debugSetup[key] = value;
+    saveDebugSetup();
+    renderDebugSetupControls();
+  });
+}
+
+bindDebugChoice(els.debugLvlBeginner, "level", "beginner");
+bindDebugChoice(els.debugLvlIntermediate, "level", "intermediate");
+bindDebugChoice(els.debugLvlAdvanced, "level", "advanced");
+bindDebugChoice(els.debugLvlExpert, "level", "expert");
+bindDebugChoice(els.debugModeClassicBtn, "mode", "classic");
+bindDebugChoice(els.debugModeExamBtn, "mode", "exam");
+bindDebugChoice(els.debugCount5Btn, "count", 5);
+bindDebugChoice(els.debugCount10Btn, "count", 10);
+bindDebugChoice(els.debugCount15Btn, "count", 15);
+bindDebugChoice(els.debugCountAllBtn, "count", "all");
+bindDebugChoice(els.debugTimeOffBtn, "time", 0);
+bindDebugChoice(els.debugTime2Btn, "time", 120);
+bindDebugChoice(els.debugTime5Btn, "time", 300);
+bindDebugChoice(els.debugTime10Btn, "time", 600);
+
+els.debugStartBtn.addEventListener("click", () => {
+  const config = { ...state.debugSetup };
+  closeDebugSetup();
+  startDebugQuiz(config);
+});
+
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
@@ -2007,10 +2212,13 @@ document.addEventListener("keydown", (event) => {
     || !els.helpModal.classList.contains("hidden")
     || !els.setupModal.classList.contains("hidden")
     || !els.statsModal.classList.contains("hidden")
-    || !els.installModal.classList.contains("hidden");
+    || !els.installModal.classList.contains("hidden")
+    || !els.debugModal.classList.contains("hidden");
 
   if (event.key === "Escape") {
-    if (!els.installModal.classList.contains("hidden")) {
+    if (!els.debugModal.classList.contains("hidden")) {
+      closeDebugSetup();
+    } else if (!els.installModal.classList.contains("hidden")) {
       closeInstall();
     } else if (!els.statsModal.classList.contains("hidden")) {
       closeStats();
@@ -2052,6 +2260,7 @@ document.addEventListener("keydown", (event) => {
 
 state.progress = getProgress();
 state.setup = getSavedSetup();
+state.debugSetup = getSavedDebugSetup();
 applyTheme(getSavedTheme() || "dark");
 applyLanguage(getSavedLang() || "tr");
 showScreen("home");
