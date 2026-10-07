@@ -33,6 +33,9 @@ const I18N = {
     setupLevel: "Seviye",
     qDebug: "Bu koddaki hata nedir?",
     debugModeShort: "Debug",
+    quizTabSub: "Kod çıktısı soruları",
+    debugTabSub: "Kasıtlı hataları bul",
+    debugSectionTitle: "Debug seviyesi seç",
     kbdHint: "Klavye: <kbd>A</kbd>–<kbd>D</kbd> veya <kbd>1</kbd>–<kbd>4</kbd> ile cevapla, <kbd>Enter</kbd> ile devam et",
     reviewTitle: "Yanlışlarını incele",
     reviewSub: "Doğru cevaplar ve açıklamaları burada.",
@@ -186,6 +189,9 @@ const I18N = {
     setupLevel: "Level",
     qDebug: "What is the bug in this code?",
     debugModeShort: "Debug",
+    quizTabSub: "Code output questions",
+    debugTabSub: "Find the bugs",
+    debugSectionTitle: "Choose a debug level",
     kbdHint: "Keyboard: answer with <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd>, continue with <kbd>Enter</kbd>",
     reviewTitle: "Review your mistakes",
     reviewSub: "The correct answers and explanations are here.",
@@ -410,7 +416,11 @@ const els = {
   installBtn: document.getElementById("installBtn"),
   installModal: document.getElementById("installModal"),
   installClose: document.getElementById("installClose"),
-  debugCard: document.getElementById("debugCard"),
+  modeTabQuiz: document.getElementById("modeTabQuiz"),
+  modeTabDebug: document.getElementById("modeTabDebug"),
+  quizSection: document.getElementById("quizSection"),
+  debugSection: document.getElementById("debugSection"),
+  debugGrid: document.getElementById("debugGrid"),
   debugModal: document.getElementById("debugModal"),
   debugClose: document.getElementById("debugClose"),
   debugPoolLabel: document.getElementById("debugPoolLabel"),
@@ -445,6 +455,7 @@ const state = {
   theme: "dark",
   setup: { ...DEFAULT_SETUP },
   debugSetup: { ...DEBUG_DEFAULT_SETUP },
+  homeMode: "quiz",
   pendingDifficulty: null,
   isDebug: false,
   debugLevel: null,
@@ -698,6 +709,32 @@ function saveDebugSetup() {
   } catch (e) {
     return;
   }
+}
+
+function getSavedHomeMode() {
+  try {
+    const value = localStorage.getItem("arenapy:homemode");
+    return value === "debug" ? "debug" : "quiz";
+  } catch (e) {
+    return "quiz";
+  }
+}
+
+function saveHomeMode(mode) {
+  try {
+    localStorage.setItem("arenapy:homemode", mode);
+  } catch (e) {
+    return;
+  }
+}
+
+function setHomeMode(mode) {
+  state.homeMode = mode === "debug" ? "debug" : "quiz";
+  saveHomeMode(state.homeMode);
+  els.modeTabQuiz.classList.toggle("active", state.homeMode === "quiz");
+  els.modeTabDebug.classList.toggle("active", state.homeMode === "debug");
+  els.quizSection.classList.toggle("hidden", state.homeMode !== "quiz");
+  els.debugSection.classList.toggle("hidden", state.homeMode !== "debug");
 }
 
 function getSavedSetup() {
@@ -1010,7 +1047,40 @@ function renderHome() {
     els.diffGrid.appendChild(card);
   });
 
+  renderDebugGrid();
+  setHomeMode(state.homeMode);
   renderHomePanel();
+}
+
+function renderDebugGrid() {
+  const d = dict();
+  els.debugGrid.innerHTML = "";
+
+  ORDER.forEach((key, index) => {
+    const count = buildDebugPool(key).length;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "diff-card";
+    card.dataset.diff = key;
+    card.innerHTML = `
+      <div class="diff-top">
+        <span class="diff-badge">${esc(fmt(d.level, { n: index + 1 }))}</span>
+        <span class="level-bars">${[1, 2, 3, 4].map((n) => `<i class="${n <= index + 1 ? "on" : ""}"></i>`).join("")}</span>
+      </div>
+      <h3 class="diff-title">${esc(d.diff[key].label)}</h3>
+      <p class="diff-desc">${esc(d.debugDesc)}</p>
+      <div class="diff-foot">
+        <span class="diff-count">${esc(fmt(d.questionCount, { n: count }))}</span>
+        <span class="diff-arrow" aria-hidden="true">→</span>
+      </div>`;
+
+    card.addEventListener("click", () => {
+      state.debugSetup.level = key;
+      saveDebugSetup();
+      openDebugSetup();
+    });
+    els.debugGrid.appendChild(card);
+  });
 }
 
 function updateSetupLabel() {
@@ -2080,7 +2150,8 @@ els.installModal.addEventListener("click", (event) => {
   }
 });
 
-els.debugCard.addEventListener("click", openDebugSetup);
+els.modeTabQuiz.addEventListener("click", () => setHomeMode("quiz"));
+els.modeTabDebug.addEventListener("click", () => setHomeMode("debug"));
 els.debugClose.addEventListener("click", closeDebugSetup);
 els.debugModal.addEventListener("click", (event) => {
   if (event.target === els.debugModal) {
@@ -2261,6 +2332,7 @@ document.addEventListener("keydown", (event) => {
 state.progress = getProgress();
 state.setup = getSavedSetup();
 state.debugSetup = getSavedDebugSetup();
+state.homeMode = getSavedHomeMode();
 applyTheme(getSavedTheme() || "dark");
 applyLanguage(getSavedLang() || "tr");
 showScreen("home");
