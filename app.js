@@ -927,6 +927,8 @@ function applyLanguage(lang) {
   els.debugClose.setAttribute("aria-label", d.close);
   els.helpBtn.setAttribute("title", d.helpTitle);
   els.helpBtn.setAttribute("aria-label", d.helpTitle);
+  els.settingsBtn.setAttribute("title", d.settingsTitle);
+  els.settingsBtn.setAttribute("aria-label", d.settingsTitle);
   els.playgroundBtn.setAttribute("title", d.playgroundTitle);
   els.playgroundBtn.setAttribute("aria-label", d.playgroundTitle);
 
@@ -1259,6 +1261,25 @@ function startSession(pool, config, meta) {
   startTimer();
 }
 
+function updateQuizChip() {
+  const d = dict();
+  let label = "";
+
+  if (state.difficulty === "debug") {
+    label = d.debugMode;
+  } else if (state.difficulty === "daily") {
+    label = d.dailyChip;
+  } else if (state.difficulty === "mistakes") {
+    label = d.mistakesChip;
+  } else if (state.difficulty) {
+    const base = d.diff[state.difficulty] ? d.diff[state.difficulty].label : state.difficulty;
+    const topic = state.config ? state.config.topic : "all";
+    label = topic && topic !== "all" ? `${base} · ${topicLabel(topic)}` : base;
+  }
+
+  els.quizDiffChip.textContent = label;
+}
+
 function startQuiz(difficulty, config) {
   const conf = { ...DEFAULT_SETUP, ...(config || {}) };
   let pool = buildPool(difficulty, conf.topic);
@@ -1373,6 +1394,7 @@ function renderQuestion() {
   const d = dict();
   const q = state.queue[state.index];
 
+  updateQuizChip();
   els.progressQuestion.textContent = fmt(d.progressQuestion, { a: state.index + 1, b: state.queue.length });
   els.progressScore.classList.toggle("hidden", state.mode === "exam");
   if (state.mode === "classic") {
