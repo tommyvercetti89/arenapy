@@ -7,7 +7,7 @@ const VALID_COUNTS = [5, 10, 15, "all"];
 const VALID_TIMES = [0, 120, 300, 600];
 const ORDER = ["beginner", "intermediate", "advanced", "expert"];
 const CARD_KEYS = ["beginner", "intermediate", "advanced", "expert", "mixed"];
-const BADGE_ORDER = ["first_step", "sharp_eye", "expert_ace", "century", "five_hundred", "streak_3", "streak_7", "timed_hero", "exam_master", "daily_done", "mistake_fixer", "debug_first", "debug_perfect", "debug_expert", "level_5"];
+const BADGE_ORDER = ["first_step", "sharp_eye", "expert_ace", "century", "five_hundred", "streak_3", "streak_7", "timed_hero", "exam_master", "daily_done", "mistake_fixer", "debug_first", "debug_perfect", "debug_expert", "logic_first", "logic_solid", "quest_first", "quest_all", "level_5"];
 const LETTERS = ["A", "B", "C", "D"];
 const RING_CIRC = 2 * Math.PI * 86;
 
@@ -32,12 +32,20 @@ const I18N = {
     debugSetupTitle: "Debugging Testi",
     setupLevel: "Seviye",
     qDebug: "Bu koddaki hata nedir?",
+    goalLabel: "Amaç:",
     debugModeShort: "Debug",
+    questTab: "Arena Yolu",
+    questTabSub: "Oynayarak Python öğren",
+    logicTab: "Mantık Testi",
+    logicTabSub: "Ezber mi, bilgi mi?",
+    backHome: "← Ana Sayfa",
+    helpQuest: "Python'ı sıfırdan öğreten bölümler. Dersi oku, doğru cevaplarla rakibin canını düşür, son vuruşu kod yazarak yap. 3 canın var.",
+    helpLogic: "Her kavram iki farklı soruyla ölçülür ve emin olup olmadığın sorulur. Sonunda neyi gerçekten bildiğini, neyi ezberlediğini görürsün.",
     quizTabSub: "Kod çıktısı soruları",
     debugTabSub: "Kasıtlı hataları bul",
     debugSectionTitle: "Debug seviyesi seç",
     confirmExitTitle: "Testten çıkılsın mı?",
-    confirmExitText: "Test ilerlemen kaydedilmeyecek. Emin misin?",
+    confirmExitText: "Bu testin sonucu kaydedilmeyecek. Şimdiye kadar verdiğin cevaplar istatistiklerinde kalır.",
     confirmStay: "Devam Et",
     confirmExit: "Çık",
     helpIntro: "ArenaPy, Python mantığını test eden bir oyun. İşte tüm modlar ve özellikler:",
@@ -178,6 +186,10 @@ const I18N = {
       debug_first: { name: "İlk Debug", desc: "İlk debugging testini tamamla" },
       debug_perfect: { name: "Kusursuz Dedektif", desc: "Bir debug testini %100 ile bitir" },
       debug_expert: { name: "Kod Dedektifi", desc: "Uzman debug seviyesinde %100 yap" },
+      logic_first: { name: "Aynaya Bakış", desc: "İlk mantık testini bitir" },
+      logic_solid: { name: "Mantık Ustası", desc: "Mantık testinden 85+ puan al" },
+      quest_first: { name: "İlk Zafer", desc: "Arena Yolu'nda ilk rakibi yen" },
+      quest_all: { name: "Arena Şampiyonu", desc: "Bütün rakipleri yen" },
       level_5: { name: "Yıldız Oyuncu", desc: "5. seviyeye ulaş" }
     }
   },
@@ -201,12 +213,20 @@ const I18N = {
     debugSetupTitle: "Debugging Test",
     setupLevel: "Level",
     qDebug: "What is the bug in this code?",
+    goalLabel: "Goal:",
     debugModeShort: "Debug",
+    questTab: "Arena Path",
+    questTabSub: "Learn Python by playing",
+    logicTab: "Logic Test",
+    logicTabSub: "Memory or knowledge?",
+    backHome: "← Home",
+    helpQuest: "Chapters that teach Python from scratch. Read the lesson, lower the rival's health with right answers and land the final blow by writing code. You have 3 lives.",
+    helpLogic: "Every concept is measured with two different questions, and you say how sure you are. At the end you see what you really know and what you memorized.",
     quizTabSub: "Code output questions",
     debugTabSub: "Find the bugs",
     debugSectionTitle: "Choose a debug level",
     confirmExitTitle: "Quit the test?",
-    confirmExitText: "Your test progress will not be saved. Are you sure?",
+    confirmExitText: "The result of this test will not be saved. Answers you already gave stay in your statistics.",
     confirmStay: "Keep Going",
     confirmExit: "Quit",
     helpIntro: "ArenaPy is a game that tests your Python logic. Here are all the modes and features:",
@@ -347,6 +367,10 @@ const I18N = {
       debug_first: { name: "First Debug", desc: "Complete your first debugging test" },
       debug_perfect: { name: "Perfect Detective", desc: "Finish a debugging test with 100%" },
       debug_expert: { name: "Code Detective", desc: "Score 100% in Expert debugging" },
+      logic_first: { name: "Look in the Mirror", desc: "Finish your first logic test" },
+      logic_solid: { name: "Logic Master", desc: "Score 85+ in a logic test" },
+      quest_first: { name: "First Victory", desc: "Beat the first rival on the Arena Path" },
+      quest_all: { name: "Arena Champion", desc: "Beat every rival" },
       level_5: { name: "Star Player", desc: "Reach level 5" }
     }
   }
@@ -367,6 +391,8 @@ const els = {
   screenQuiz: document.getElementById("screenQuiz"),
   screenResult: document.getElementById("screenResult"),
   screenPlay: document.getElementById("screenPlay"),
+  screenLogic: document.getElementById("screenLogic"),
+  screenQuest: document.getElementById("screenQuest"),
   brandHome: document.getElementById("brandHome"),
   helpBtn: document.getElementById("helpBtn"),
   helpModal: document.getElementById("helpModal"),
@@ -379,6 +405,7 @@ const els = {
   timerChip: document.getElementById("timerChip"),
   codeBlock: document.getElementById("codeBlock"),
   questionText: document.getElementById("questionText"),
+  questionGoal: document.getElementById("questionGoal"),
   optionsGrid: document.getElementById("optionsGrid"),
   kbdHint: document.getElementById("kbdHint"),
   feedback: document.getElementById("feedback"),
@@ -520,6 +547,7 @@ let playPhase = "idle";
 let playWorker = null;
 let playTimer = null;
 let deferredInstallPrompt = null;
+let afterExit = null;
 
 function dict() {
   return I18N[state.lang];
@@ -815,7 +843,9 @@ function defaultProgress() {
     byTopic: {},
     mistakes: {},
     badges: [],
-    tests: 0
+    tests: 0,
+    logic: { runs: 0, last: 0, best: 0, concepts: {}, recent: [] },
+    quest: { stars: {} }
   };
 }
 
@@ -834,6 +864,8 @@ function getProgress() {
       byDiff: parsed.byDiff || {},
       byTopic: parsed.byTopic || {},
       mistakes: parsed.mistakes || {},
+      logic: { ...base.logic, ...(parsed.logic || {}) },
+      quest: { ...base.quest, ...(parsed.quest || {}) },
       badges: Array.isArray(parsed.badges) ? parsed.badges : []
     };
   } catch (e) {
@@ -849,13 +881,23 @@ function saveProgress(progress) {
   }
 }
 
-function utcDayString(date) {
-  const d = date || new Date();
-  return d.toISOString().slice(0, 10);
+// Gün, kullanıcının saatine göre değişir (UTC kullanılırsa Türkiye'de gün 03.00'te dönüyordu).
+function dayString(offset) {
+  const d = new Date();
+  d.setDate(d.getDate() + (offset || 0));
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
+function currentStreak(p) {
+  return p.lastDay === dayString() || p.lastDay === dayString(-1) ? p.streak || 0 : 0;
+}
+
+function percentText(value) {
+  return state.lang === "en" ? `${value}%` : `%${value}`;
 }
 
 function isDailyDone() {
-  return Boolean(state.progress.daily && state.progress.daily.date === utcDayString());
+  return Boolean(state.progress.daily && state.progress.daily.date === dayString());
 }
 
 function levelFromXp(xp) {
@@ -875,7 +917,7 @@ function applyTheme(theme) {
 }
 
 function showScreen(name) {
-  const map = { home: els.screenHome, quiz: els.screenQuiz, result: els.screenResult, play: els.screenPlay };
+  const map = { home: els.screenHome, quiz: els.screenQuiz, result: els.screenResult, play: els.screenPlay, logic: els.screenLogic, quest: els.screenQuest };
   Object.keys(map).forEach((key) => {
     map[key].classList.toggle("active", key === name);
   });
@@ -955,6 +997,10 @@ function refreshCurrentView() {
     renderQuestion();
   } else if (currentScreen === "result") {
     renderResult();
+  } else if (currentScreen === "logic") {
+    renderLogic();
+  } else if (currentScreen === "quest") {
+    renderQuest();
   }
 }
 
@@ -1032,7 +1078,7 @@ function renderHomePanel() {
   els.levelValue.textContent = String(level);
   els.xpValue.textContent = `${inLevel} / ${XP_PER_LEVEL} XP`;
   els.xpFill.style.width = `${Math.round((inLevel / XP_PER_LEVEL) * 100)}%`;
-  els.streakValue.textContent = String(p.streak || 0);
+  els.streakValue.textContent = String(currentStreak(p));
 
   const done = isDailyDone();
   els.dailyBtn.disabled = done;
@@ -1207,6 +1253,17 @@ function renderDebugSetupControls() {
   els.debugPoolLabel.textContent = `${d.diff[level].label} · ${fmt(d.questionCount, { n: count })}`;
 }
 
+// Testin ortasındaysa önce sorar, değilse doğrudan gider.
+function leaveTo(action) {
+  const logicRunning = currentScreen === "logic" && logicInProgress();
+  if (currentScreen === "quiz" || logicRunning) {
+    afterExit = action;
+    openConfirmExit();
+    return;
+  }
+  action();
+}
+
 function openConfirmExit() {
   els.confirmModal.classList.remove("hidden");
   refreshModalOpen();
@@ -1321,7 +1378,7 @@ function startDaily(force) {
   if (!force && isDailyDone()) {
     return;
   }
-  const seed = hashString("arenapy-daily-" + utcDayString());
+  const seed = hashString("arenapy-daily-" + dayString());
   const rng = mulberry32(seed);
   const pool = buildPool("mixed", "all");
   startSession(pool, { mode: "classic", count: 10, time: 0, topic: "all" }, {
@@ -1338,6 +1395,7 @@ function startMistakes() {
   const p = state.progress;
   const refs = Object.keys(p.mistakes).filter((ref) => p.mistakes[ref] > 0);
   if (!refs.length) {
+    goHome();
     return;
   }
   const all = buildPool("mixed", "all").concat(buildAllDebugPool());
@@ -1363,11 +1421,13 @@ function startTimer() {
     els.timerChip.classList.add("hidden");
     return;
   }
+  // Sekme arka plandayken setInterval yavaşlar; kalan süre bitiş anından hesaplanır.
+  const deadline = Date.now() + state.timeLimit * 1000;
   state.timeLeft = state.timeLimit;
   els.timerChip.classList.remove("hidden");
   updateTimerDisplay();
   state.timerId = setInterval(() => {
-    state.timeLeft -= 1;
+    state.timeLeft = Math.ceil((deadline - Date.now()) / 1000);
     updateTimerDisplay();
     if (state.timeLeft <= 0) {
       finishQuiz("timeout");
@@ -1404,6 +1464,8 @@ function renderQuestion() {
 
   els.codeBlock.innerHTML = highlightPython(q.code);
   els.questionText.textContent = localizedQuestion(q);
+  els.questionGoal.classList.toggle("hidden", !q.goal);
+  els.questionGoal.textContent = q.goal ? `${d.goalLabel} ${q.goal[state.lang]}` : "";
 
   els.optionsGrid.innerHTML = "";
   q.options.forEach((opt, idx) => {
@@ -1563,6 +1625,9 @@ function showFeedback(selected) {
     : `<span class="fb-chip fb-wrong">${esc(d.yourAnswer)} ${LETTERS[selected]}) ${esc(localizedOption(q.options[selected].raw))}</span>
        <span class="fb-chip fb-correct">${esc(d.correctAnswer)} ${LETTERS[correctIndex]}) ${esc(localizedOption(q.options[correctIndex].raw))}</span>`;
   els.feedbackText.textContent = q.explanation[state.lang];
+  if (q.bugError) {
+    els.feedbackAnswer.insertAdjacentHTML("beforeend", `<span class="fb-chip">${esc(q.bugError)}</span>`);
+  }
   els.nextBtn.textContent = state.index === state.queue.length - 1 ? d.finishTest : d.nextQuestion;
 
   els.progressScore.textContent = fmt(d.progressCorrect, { n: state.correctCount });
@@ -1615,13 +1680,32 @@ function nextQuestion() {
 }
 
 function updateStreak(p) {
-  const today = utcDayString();
+  const today = dayString();
   if (p.lastDay === today) {
     return;
   }
-  const yesterday = utcDayString(new Date(Date.now() - 86400000));
-  p.streak = p.lastDay === yesterday ? (p.streak || 0) + 1 : 1;
+  p.streak = p.lastDay === dayString(-1) ? (p.streak || 0) + 1 : 1;
   p.lastDay = today;
+}
+
+// Mantık Testi ve Arena Yolu rozetleri; yeni açılanların adını döndürür.
+function grantBadges(ids) {
+  const p = state.progress;
+  const unlocked = [];
+  const grant = (id) => {
+    if (id && !p.badges.includes(id)) {
+      p.badges.push(id);
+      p.xp += 50;
+      unlocked.push(dict().badges[id].name);
+    }
+  };
+  ids.forEach(grant);
+  grant(p.totals.a >= 100 ? "century" : null);
+  grant(p.totals.a >= 500 ? "five_hundred" : null);
+  grant(currentStreak(p) >= 3 ? "streak_3" : null);
+  grant(currentStreak(p) >= 7 ? "streak_7" : null);
+  grant(levelFromXp(p.xp) >= 5 ? "level_5" : null);
+  return unlocked;
 }
 
 function evaluateBadges(p, percent) {
@@ -1640,7 +1724,7 @@ function evaluateBadges(p, percent) {
   if (percent === 100 && total >= 5) {
     unlock("sharp_eye");
   }
-  if (percent === 100 && state.difficulty === "expert") {
+  if (percent === 100 && total >= 5 && state.difficulty === "expert") {
     unlock("expert_ace");
   }
   if (p.totals.a >= 100) {
@@ -1655,10 +1739,10 @@ function evaluateBadges(p, percent) {
   if (p.streak >= 7) {
     unlock("streak_7");
   }
-  if (state.config.time > 0 && percent >= 80) {
+  if (state.config.time > 0 && total >= 5 && percent >= 80) {
     unlock("timed_hero");
   }
-  if (state.mode === "exam" && percent >= 80) {
+  if (state.mode === "exam" && total >= 5 && percent >= 80) {
     unlock("exam_master");
   }
   if (state.isDaily) {
@@ -1672,7 +1756,7 @@ function evaluateBadges(p, percent) {
     if (percent === 100 && total >= 5) {
       unlock("debug_perfect");
     }
-    if (percent === 100 && state.debugLevel === "expert") {
+    if (percent === 100 && total >= 5 && state.debugLevel === "expert") {
       unlock("debug_expert");
     }
   }
@@ -1689,6 +1773,9 @@ function finishQuiz(reason) {
   }
   state.finishedReason = reason || "done";
   stopTimer();
+  if (!els.confirmModal.classList.contains("hidden")) {
+    closeConfirmExit();
+  }
 
   const p = state.progress;
   const total = state.queue.length;
@@ -1699,7 +1786,7 @@ function finishQuiz(reason) {
     p.xp += 25;
   }
   if (state.isDaily && !isDailyDone()) {
-    p.daily = { date: utcDayString(), score: state.correctCount };
+    p.daily = { date: dayString(), score: state.correctCount };
     p.xp += 30;
   }
   updateStreak(p);
@@ -1744,12 +1831,18 @@ function buildReviewItem(question, chosenIndex, position) {
   answers.className = "review-answers";
   answers.innerHTML = chips;
 
+  if (question.goal) {
+    const goal = document.createElement("p");
+    goal.className = "question-goal";
+    goal.textContent = `${d.goalLabel} ${question.goal[state.lang]}`;
+    wrap.appendChild(goal);
+  }
+
   const exp = document.createElement("p");
   exp.className = "review-exp";
   exp.textContent = question.explanation[state.lang];
 
-  wrap.appendChild(head);
-  wrap.appendChild(pre);
+  wrap.prepend(head, pre);
   wrap.appendChild(answers);
   wrap.appendChild(exp);
   return wrap;
@@ -1762,7 +1855,7 @@ function animatePercent(target) {
   function tick(now) {
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - t, 3);
-    els.ringPercent.textContent = `${Math.round(target * eased)}%`;
+    els.ringPercent.textContent = percentText(Math.round(target * eased));
     if (t < 1) {
       requestAnimationFrame(tick);
     }
@@ -1873,7 +1966,7 @@ function renderStats() {
 
   const diffRows = ORDER.concat(["debug"]).map((key) => {
     const stats = p.byDiff[key] || { a: 0, c: 0 };
-    const value = stats.a ? `${stats.c}/${stats.a} · %${Math.round((stats.c / stats.a) * 100)}` : "-";
+    const value = stats.a ? `${stats.c}/${stats.a} · ${percentText(Math.round((stats.c / stats.a) * 100))}` : "-";
     const label = key === "debug" ? d.debugModeShort : d.diff[key].label;
     return `<div class="stat-row"><span class="stat-row-label">${esc(label)}</span><span class="stat-row-value">${value}</span></div>`;
   }).join("");
@@ -1883,7 +1976,7 @@ function renderStats() {
     .filter((item) => item.stats.a >= 3)
     .sort((a, b) => (a.stats.c / a.stats.a) - (b.stats.c / b.stats.a))
     .slice(0, 3)
-    .map((item) => `<div class="stat-row"><span class="stat-row-label">${esc(topicLabel(item.topic))}</span><span class="stat-row-value">%${Math.round((item.stats.c / item.stats.a) * 100)}</span></div>`)
+    .map((item) => `<div class="stat-row"><span class="stat-row-label">${esc(topicLabel(item.topic))}</span><span class="stat-row-value">${percentText(Math.round((item.stats.c / item.stats.a) * 100))}</span></div>`)
     .join("");
 
   const badgeGrid = BADGE_ORDER.map((id) => {
@@ -1900,8 +1993,8 @@ function renderStats() {
     </div>
     <div class="stat-grid">
       <div class="stat"><span class="stat-value">${p.totals.a}</span><span class="stat-label">${esc(d.statsAnswered)}</span></div>
-      <div class="stat"><span class="stat-value">%${accuracy}</span><span class="stat-label">${esc(d.statsAccuracy)}</span></div>
-      <div class="stat"><span class="stat-value">${p.streak || 0}</span><span class="stat-label">${esc(d.statStreakLabel)}</span></div>
+      <div class="stat"><span class="stat-value">${percentText(accuracy)}</span><span class="stat-label">${esc(d.statsAccuracy)}</span></div>
+      <div class="stat"><span class="stat-value">${currentStreak(p)}</span><span class="stat-label">${esc(d.statStreakLabel)}</span></div>
     </div>
     <h4 class="stats-sub">${esc(d.statsByLevel)}</h4>
     <div class="stat-rows">${diffRows}</div>
@@ -1985,7 +2078,8 @@ function handlePlayMessage(event) {
     }
   } else if (data.type === "done") {
     if (data.result) {
-      els.playOutput.textContent += data.result + "\n";
+      const current = els.playOutput.textContent;
+      els.playOutput.textContent += (current && !current.endsWith("\n") ? "\n" : "") + data.result + "\n";
     }
     if (!els.playOutput.textContent) {
       els.playOutput.textContent = d.noOutput;
@@ -1993,6 +2087,11 @@ function handlePlayMessage(event) {
     finishPlayRun();
   } else if (data.type === "error") {
     els.playOutput.textContent += (data.message || d.playgroundError) + "\n";
+    els.playOutput.classList.add("error");
+    finishPlayRun();
+  } else if (data.type === "failed") {
+    teardownPlayWorker();
+    els.playOutput.textContent = d.playgroundError;
     els.playOutput.classList.add("error");
     finishPlayRun();
   } else if (data.type === "limit") {
@@ -2038,7 +2137,7 @@ function runPlayground() {
   els.playOutput.textContent = d.loadingPython;
 
   try {
-    getPlayWorker().postMessage({ type: "run", code: els.playEditor.value });
+    getPlayWorker().postMessage({ type: "run", code: els.playEditor.value, lang: state.lang });
   } catch (e) {
     teardownPlayWorker();
     playRunning = false;
@@ -2062,6 +2161,8 @@ function stopPlayground() {
 
 function goHome() {
   stopTimer();
+  stopPlayground();
+  closeQuestWorker();
   renderHome();
   showScreen("home");
 }
@@ -2134,26 +2235,9 @@ function showSettingsFeedback(message) {
   }, 2400);
 }
 
-els.brandHome.addEventListener("click", () => {
-  if (currentScreen === "quiz") {
-    openConfirmExit();
-    return;
-  }
-  goHome();
-});
-els.quizBackBtn.addEventListener("click", () => {
-  if (currentScreen === "quiz") {
-    openConfirmExit();
-    return;
-  }
-  goHome();
-});
-els.playBackBtn.addEventListener("click", () => {
-  if (playRunning) {
-    stopPlayground();
-  }
-  goHome();
-});
+els.brandHome.addEventListener("click", () => leaveTo(goHome));
+els.quizBackBtn.addEventListener("click", () => leaveTo(goHome));
+els.playBackBtn.addEventListener("click", goHome);
 els.nextBtn.addEventListener("click", nextQuestion);
 els.retryBtn.addEventListener("click", () => {
   if (state.lastSession) {
@@ -2260,7 +2344,8 @@ els.debugStartBtn.addEventListener("click", () => {
 els.confirmStayBtn.addEventListener("click", closeConfirmExit);
 els.confirmExitBtn.addEventListener("click", () => {
   closeConfirmExit();
-  goHome();
+  (afterExit || goHome)();
+  afterExit = null;
 });
 els.confirmModal.addEventListener("click", (event) => {
   if (event.target === els.confirmModal) {
@@ -2280,12 +2365,10 @@ window.addEventListener("appinstalled", () => {
 els.dailyBtn.addEventListener("click", () => startDaily(false));
 els.mistakesBtn.addEventListener("click", () => startMistakes());
 
-els.playgroundBtn.addEventListener("click", () => {
-  if (currentScreen === "quiz") {
-    return;
-  }
+els.playgroundBtn.addEventListener("click", () => leaveTo(() => {
+  stopTimer();
   showScreen("play");
-});
+}));
 els.playRunBtn.addEventListener("click", runPlayground);
 els.playStopBtn.addEventListener("click", stopPlayground);
 els.playClearBtn.addEventListener("click", () => {
@@ -2386,7 +2469,8 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
-  if (currentScreen !== "quiz" || modalOpen) {
+  // Ctrl+C gibi kısayollar "C şıkkı" sayılmasın; basılı tutulan tuş soru atlatmasın.
+  if (currentScreen !== "quiz" || modalOpen || event.ctrlKey || event.metaKey || event.altKey || event.repeat) {
     return;
   }
 
@@ -2407,6 +2491,10 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (key === "enter" || key === " ") {
+    const button = event.target instanceof Element ? event.target.closest("button") : null;
+    if (button && !button.classList.contains("option")) {
+      return;
+    }
     event.preventDefault();
     nextQuestion();
   }
@@ -2415,8 +2503,8 @@ document.addEventListener("keydown", (event) => {
 state.progress = getProgress();
 state.setup = getSavedSetup();
 state.debugSetup = getSavedDebugSetup();
-applyTheme(getSavedTheme() || "dark");
-applyLanguage(getSavedLang() || "tr");
+applyTheme(getSavedTheme() === "light" ? "light" : "dark");
+applyLanguage(getSavedLang() === "en" ? "en" : "tr");
 showScreen("home");
 
 if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {

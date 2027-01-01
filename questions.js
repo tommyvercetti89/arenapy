@@ -918,12 +918,11 @@ s[0] = "A"`,
     },
     {
       code: `print(max("python"))`,
-      options: ["'p'", "'y'", "'o'", "'n'"],
+      options: ["p", "y", "o", "n"],
       answer: 1,
-      skipAuto: true,
       explanation: {
-        tr: `max(), karakterleri ASCII kodlarına göre karşılaştırır. "python" içinde en büyük harf 'y'dir (ASCII 121).`,
-        en: `max() compares characters by their ASCII codes. In "python" the largest character is 'y' (ASCII 121).`
+        tr: `max(), karakterleri Unicode kod numaralarına göre karşılaştırır. "python" içindeki en büyük harf y'dir (kodu 121). print() string'i tırnaksız yazar.`,
+        en: `max() compares characters by their Unicode code points. The largest character in "python" is y (code 121). print() shows a string without quotes.`
       }
     },
     {
@@ -933,8 +932,8 @@ print(x)`,
       options: ["[[1, 0, 0], [0, 0, 0], [0, 0, 0]]", "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]", "[[1, 1, 1], [1, 1, 1], [1, 1, 1]]", ERR],
       answer: 1,
       explanation: {
-        tr: `[0] * 3 aynı iç listeyi üç kez referans eder; üç satır aslında tek bir nesnedir. Birini değiştirmek hepsini değiştirir. Doğru yol: [[0] * 3 for _ in range(3)].`,
-        en: `[0] * 3 repeats the same inner list three times, so all three rows are one object. Changing one changes all. The correct way: [[0] * 3 for _ in range(3)].`
+        tr: `Dıştaki * 3 yeni satırlar üretmez, aynı iç listeye üç referans koyar. Üç satır tek bir nesne olduğu için birini değiştirmek hepsini değiştirir. Doğru yol: [[0] * 3 for _ in range(3)].`,
+        en: `The outer * 3 does not create new rows; it stores three references to the same inner list. All three rows are one object, so changing one changes all. The correct way: [[0] * 3 for _ in range(3)].`
       }
     },
     {

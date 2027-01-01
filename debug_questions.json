@@ -151,8 +151,8 @@
             "en": "age must be converted with str(age)"
           },
           {
-            "tr": "print içinde virgül kullanılmalı",
-            "en": "print should use a comma"
+            "tr": "print yalnızca string yazdırabilir",
+            "en": "print can only output strings"
           },
           {
             "tr": "age float olmalı",
@@ -223,6 +223,10 @@
         "explanation": {
           "tr": "range bitiş değerini dahil etmez: 1+2+3+4 = 10. 1'den 5'e kadar toplamak için range(1, 6) gerekir.",
           "en": "range excludes the stop value: 1+2+3+4 = 10. Use range(1, 6) to sum 1 through 5."
+        },
+        "goal": {
+          "tr": "1'den 5'e kadar (5 dahil) toplamak, yani 15 yazmak",
+          "en": "add 1 through 5 (5 included), so print 15"
         }
       },
       {
@@ -235,12 +239,12 @@
             "en": "int() cannot parse a decimal string; use float"
           },
           {
-            "tr": "Tırnaklar kaldırılmalı",
-            "en": "The quotes should be removed"
+            "tr": "int() hiçbir string'i çeviremez",
+            "en": "int() cannot convert any string"
           },
           {
-            "tr": "3.5 tam sayı değil",
-            "en": "3.5 is not an integer"
+            "tr": "Ondalık ayırıcı virgül olmalı: \"3,5\"",
+            "en": "The decimal separator should be a comma: \"3,5\""
           },
           {
             "tr": "int yerine round kullanılmalı",
@@ -309,6 +313,10 @@
         "explanation": {
           "tr": "Varsayılan liste fonksiyon tanımlanırken bir kez oluşturulur ve paylaşılır; ikinci çağrı [1, 2] döndürür. Doğrusu: def add(item, items=None): ile içeride items = [] if items is None else items.",
           "en": "The default list is created once and shared; the second call returns [1, 2]. Correct form: def add(item, items=None): and inside items = [] if items is None else items."
+        },
+        "goal": {
+          "tr": "her çağrıda yeni bir liste döndürmek: önce [1], sonra [2]",
+          "en": "return a new list on each call: first [1], then [2]"
         }
       },
       {
@@ -337,6 +345,10 @@
         "explanation": {
           "tr": "// operatörü sonucu alta yuvarlar (3). 3.5 için tek / kullanılmalıdır.",
           "en": "The // operator rounds down (3). Use a single / for 3.5."
+        },
+        "goal": {
+          "tr": "7 ile 2'nin oranını 3.5 olarak yazmak",
+          "en": "print 7 divided by 2 as 3.5"
         }
       },
       {
@@ -353,8 +365,8 @@
             "en": "Indexes start at 1"
           },
           {
-            "tr": "s listeye çevrilmeli",
-            "en": "s should be converted to a list"
+            "tr": "s önce boş string yapılmalı",
+            "en": "s should be set to an empty string first"
           },
           {
             "tr": "Tırnaklar tek olmalı",
@@ -393,6 +405,10 @@
         "explanation": {
           "tr": "b = a aynı listeyi gösterir; b'ye eklenen a'da görünür. Kopya için b = a[:] ya da a.copy().",
           "en": "b = a points to the same list; appending via b is visible in a. Copy with b = a[:] or a.copy()."
+        },
+        "goal": {
+          "tr": "a'yı değiştirmeden b'ye 4 eklemek",
+          "en": "add 4 to b without changing a"
         }
       },
       {
@@ -421,6 +437,10 @@
         "explanation": {
           "tr": "Değer hesaplanıyor ama döndürülmüyor; return olmadığı için None yazılır. Doğrusu: return x * x.",
           "en": "The value is computed but not returned; without return it prints None. Correct form: return x * x."
+        },
+        "goal": {
+          "tr": "4'ün karesini, yani 16 yazmak",
+          "en": "print the square of 4, which is 16"
         }
       },
       {
@@ -505,6 +525,10 @@
         "explanation": {
           "tr": "Dilimleme bitiş indeksini dahil etmez; [0:3] 0, 1 ve 2'yi alır. İlk iki eleman için nums[0:2] veya nums[:2].",
           "en": "Slicing excludes the stop index; [0:3] takes 0, 1 and 2. Use nums[0:2] or nums[:2] for the first two."
+        },
+        "goal": {
+          "tr": "ilk iki elemanı yazmak: [10, 20]",
+          "en": "print the first two elements: [10, 20]"
         }
       },
       {
@@ -531,8 +555,12 @@
         ],
         "answer": 0,
         "explanation": {
-          "tr": "Boş olmayan her string doğrudur kabul edilir; \"False\" yazısı özel değildir. Doğrusu: flag = False.",
+          "tr": "Boş olmayan her string doğru kabul edilir; \"False\" yazısının özel bir anlamı yoktur. Doğrusu: flag = False.",
           "en": "Any non-empty string is truthy; the word \"False\" is not special. Correct form: flag = False."
+        },
+        "goal": {
+          "tr": "bayrak kapalıyken hiçbir şey yazmamak",
+          "en": "print nothing while the flag is off"
         }
       },
       {
@@ -549,8 +577,8 @@
             "en": "Indexes start at 1"
           },
           {
-            "tr": "Parantez yerine köşeli parantez gerekli",
-            "en": "Square brackets are required"
+            "tr": "Demet en az üç eleman içermeli",
+            "en": "A tuple needs at least three elements"
           },
           {
             "tr": "point yeniden tanımlanmalı",
@@ -591,6 +619,10 @@
         "explanation": {
           "tr": "Tüm lambda'lar aynı i değişkenini paylaşır; döngü bitince i = 2 olur. Varsayılan parametre ile bağlamak gerekir: lambda i=i: i.",
           "en": "All lambdas share the same i; after the loop i = 2. Bind it with a default parameter: lambda i=i: i."
+        },
+        "goal": {
+          "tr": "[0, 1, 2] yazmak",
+          "en": "print [0, 1, 2]"
         }
       },
       {
@@ -617,8 +649,12 @@
         ],
         "answer": 0,
         "explanation": {
-          "tr": "sort() listeyi yerinde sıralar ve None döndürür; dönüş None'a atandığı için nums artık None. Doğrusu: nums.sort() tek başına ya da nums = sorted(nums).",
-          "en": "sort() sorts in place and returns None; nums is now None. Use nums.sort() alone or nums = sorted(nums)."
+          "tr": "sort() listeyi yerinde sıralar ve None döndürür. Bu None, nums adına atandığı için liste kaybolur. Doğrusu: nums.sort() satırını tek başına yazmak ya da nums = sorted(nums).",
+          "en": "sort() sorts in place and returns None. That None is assigned to nums, so the list is lost. Use nums.sort() on its own line or nums = sorted(nums)."
+        },
+        "goal": {
+          "tr": "sıralı listeyi yazmak: [1, 2, 3]",
+          "en": "print the sorted list: [1, 2, 3]"
         }
       },
       {
@@ -647,6 +683,10 @@
         "explanation": {
           "tr": "[:-1] son karakteri atar, ters çevirmez. Ters çevirmek için adım -1 olmalı: s[::-1].",
           "en": "[:-1] drops the last character, it does not reverse. Use a step of -1: s[::-1]."
+        },
+        "goal": {
+          "tr": "kelimeyi tersten yazmak: olleh",
+          "en": "print the word reversed: olleh"
         }
       },
       {
@@ -675,6 +715,10 @@
         "explanation": {
           "tr": "0.1 + 0.2 = 0.30000000000000004 olduğundan 0.3'e eşit değildir. Yaklaşık karşılaştırma için math.isclose(price, 0.3).",
           "en": "0.1 + 0.2 = 0.30000000000000004, so it is not equal to 0.3. Use math.isclose(price, 0.3)."
+        },
+        "goal": {
+          "tr": "0.1 + 0.2 ile 0.3'ü eşit saymak",
+          "en": "treat 0.1 + 0.2 and 0.3 as equal"
         }
       },
       {
@@ -684,15 +728,15 @@
         "options": [
           {
             "tr": "f-string öneki eksik; f\"Merhaba {name}\" olmalı",
-            "en": "The f prefix is missing; use f\"Hello {name}\""
+            "en": "The f prefix is missing; use f\"Merhaba {name}\""
           },
           {
             "tr": "Süslü parantezler kaldırılmalı",
             "en": "The braces should be removed"
           },
           {
-            "tr": "name format() içinde verilmeli",
-            "en": "name should be passed to format()"
+            "tr": "Değişken adı tırnak içine alınmalı: {\"name\"}",
+            "en": "The variable name should be quoted: {\"name\"}"
           },
           {
             "tr": "print yerine echo kullanılmalı",
@@ -701,8 +745,12 @@
         ],
         "answer": 0,
         "explanation": {
-          "tr": "Parantez içi ifadenin çalışması için string'in f ile başlaması gerekir: f\"Merhaba {name}\".",
-          "en": "The string must start with f for the braces to be evaluated: f\"Hello {name}\"."
+          "tr": "Süslü parantez içindeki adın değerine dönüşmesi için string f ile başlamalıdır: f\"Merhaba {name}\".",
+          "en": "The string must start with f for the braces to be evaluated: f\"Merhaba {name}\"."
+        },
+        "goal": {
+          "tr": "Merhaba Ada yazmak",
+          "en": "print Merhaba Ada"
         }
       },
       {
@@ -731,6 +779,10 @@
         "explanation": {
           "tr": "total = x her adımda önceki değeri ezer; son değer 3 kalır. Biriktirmek için total += x.",
           "en": "total = x overwrites the previous value each step; only 3 remains. Accumulate with total += x."
+        },
+        "goal": {
+          "tr": "listenin toplamını, yani 6 yazmak",
+          "en": "print the sum of the list, which is 6"
         }
       },
       {
@@ -759,6 +811,10 @@
         "explanation": {
           "tr": "append tek bir nesne ekler; [3, 4] iç içe liste olur. [1, 2, 3, 4] için a.extend([3, 4]) kullanılmalı.",
           "en": "append adds a single object, making [3, 4] a nested list. Use a.extend([3, 4]) for [1, 2, 3, 4]."
+        },
+        "goal": {
+          "tr": "[1, 2, 3, 4] elde etmek",
+          "en": "get [1, 2, 3, 4]"
         }
       },
       {
@@ -787,6 +843,10 @@
         "explanation": {
           "tr": "or her koşuldan biri yeterli olunca doğru olur; 70 yaşında age < 65 yanlış olsa da age > 18 doğrudur. İkisinin birlikte olması için and gerekir.",
           "en": "or is true if either side is true; at 70, age < 65 is false but age > 18 is true. Use and to require both."
+        },
+        "goal": {
+          "tr": "yalnızca 18 ile 65 arasındakilere \"Uygun\" demek",
+          "en": "say \"Uygun\" only for ages between 18 and 65"
         }
       },
       {
@@ -841,8 +901,8 @@
         ],
         "answer": 0,
         "explanation": {
-          "tr": "n sonsuza kadar azalır ve giderek artan çağrılar RecursionError verir. Başa if n <= 0: return eklenmeli.",
-          "en": "n decreases forever and the growing call stack raises RecursionError. Add if n <= 0: return at the top."
+          "tr": "n hiç durmadan azalır, iç içe çağrılar birikir ve sonunda RecursionError oluşur. Fonksiyonun başına if n <= 0: return eklenmeli.",
+          "en": "n decreases forever, nested calls pile up and RecursionError is raised. Add if n <= 0: return at the top."
         }
       }
     ],
@@ -873,6 +933,10 @@
         "explanation": {
           "tr": "copy.copy iç listeleri paylaşır; b[0] üzerinden yapılan değişiklik a'da görünür. Bağımsız kopya için copy.deepcopy(a).",
           "en": "copy.copy shares the inner lists; changing via b[0] affects a. Use copy.deepcopy(a) for a fully independent copy."
+        },
+        "goal": {
+          "tr": "b'yi değiştirirken a'yı aynen korumak",
+          "en": "change b while keeping a intact"
         }
       },
       {
@@ -901,6 +965,10 @@
         "explanation": {
           "tr": "finally bloğu return gerçekleşmeden çalışır ve buradaki return öncekini geçersiz kılar; sonuç 2 olur. finally içinde return kaçınılması gereken bir kalıptır.",
           "en": "The finally block runs before the return completes and its return overrides the earlier one; the result is 2. Avoid return inside finally."
+        },
+        "goal": {
+          "tr": "try içindeki 1 değerini döndürmek",
+          "en": "return the 1 from the try block"
         }
       },
       {
@@ -929,6 +997,10 @@
         "explanation": {
           "tr": "tricks sınıf düzeyinde tanımlı olduğundan tüm köpekler aynı listeyi paylaşır. __init__ içinde self.tricks = [] ile her nesneye kendi listesi verilir.",
           "en": "tricks is defined on the class, so all dogs share one list. Give each instance its own list via self.tricks = [] in __init__."
+        },
+        "goal": {
+          "tr": "her köpeğin kendi numara listesi olması",
+          "en": "give each dog its own list of tricks"
         }
       },
       {
@@ -937,16 +1009,16 @@
         "bugOutput": "{'x': 0}",
         "options": [
           {
-            "tr": "setdefault değerin kopyasını döndürür; d[\"x\"] += 1 kullanılmalı",
-            "en": "setdefault returns the value; use d[\"x\"] += 1"
+            "tr": "counts yalnızca 0 değerine bağlı bir isim; d[\"x\"] += 1 kullanılmalı",
+            "en": "counts is just a name bound to the value 0; use d[\"x\"] += 1"
           },
           {
             "tr": "setdefault anahtar oluşturmaz",
             "en": "setdefault does not create the key"
           },
           {
-            "tr": "0 yerine 1 verilmeli",
-            "en": "0 should be passed instead of 1"
+            "tr": "setdefault'a 0 yerine 1 verilmeli",
+            "en": "1 should be passed to setdefault instead of 0"
           },
           {
             "tr": "print d değil counts yazmalı",
@@ -955,8 +1027,12 @@
         ],
         "answer": 0,
         "explanation": {
-          "tr": "Küçük int'ler üzerinde += yeni değer üretir; sözlükteki değer güncellenmez. Doğrusu: d[\"x\"] += 1 veya d[\"x\"] = counts.",
-          "en": "+= on an int creates a new value; the dictionary keeps 0. Use d[\"x\"] += 1 or d[\"x\"] = counts."
+          "tr": "setdefault sözlükteki nesnenin kendisini döndürür ama int değiştirilemez. counts += 1 yeni bir int üretip counts adını ona bağlar, sözlükteki 0 yerinde kalır. Doğrusu: d[\"x\"] += 1 veya d[\"x\"] = counts.",
+          "en": "setdefault returns the very object stored in the dictionary, but ints are immutable. counts += 1 creates a new int and rebinds the name counts, so the dictionary keeps 0. Use d[\"x\"] += 1 or d[\"x\"] = counts."
+        },
+        "goal": {
+          "tr": "sözlükteki sayacı 1 yapmak: {'x': 1}",
+          "en": "raise the counter in the dictionary to 1: {'x': 1}"
         }
       },
       {
@@ -973,8 +1049,8 @@
             "en": "total should be used instead of sum"
           },
           {
-            "tr": "Generator listeye çevrilmeli",
-            "en": "The generator should be converted to a list"
+            "tr": "Generator sıfırdan büyük değer üretemez",
+            "en": "A generator cannot produce values above zero"
           },
           {
             "tr": "print iki değeri yazdıramaz",
@@ -985,6 +1061,10 @@
         "explanation": {
           "tr": "İlk sum(g) tüm elemanları tüketir; ikinci çağrı boş kalan generator'da 0 döndürür. Gerekirse bir kez list(g) yapılmalı.",
           "en": "The first sum(g) consumes everything; the second call returns 0. Convert once with list(g) if needed again."
+        },
+        "goal": {
+          "tr": "aynı toplamı iki kez yazmak: 6 6",
+          "en": "print the same sum twice: 6 6"
         }
       },
       {
@@ -1013,6 +1093,10 @@
         "explanation": {
           "tr": "0.1 * 3 = 0.30000000000000004 olduğundan False döner. Yaklaşık eşitlik için math.isclose(0.1 * 3, 0.3).",
           "en": "0.1 * 3 = 0.30000000000000004, so it is False. Use math.isclose(0.1 * 3, 0.3)."
+        },
+        "goal": {
+          "tr": "True yazmak",
+          "en": "print True"
         }
       },
       {
@@ -1041,6 +1125,10 @@
         "explanation": {
           "tr": "// her zaman tabana (küçük olana) yuvarlar: -3.5 tabanı -4'tür. Sıfıra doğru kırpmak için int(-7 / 2) kullanılır.",
           "en": "// always floors: the floor of -3.5 is -4. Use int(-7 / 2) to truncate toward zero."
+        },
+        "goal": {
+          "tr": "ondalık kısmı atıp -3 yazmak",
+          "en": "drop the decimal part and print -3"
         }
       },
       {
@@ -1069,6 +1157,10 @@
         "explanation": {
           "tr": "a = b = [1, 2] tek liste oluşturur; iki isim de onu gösterir. Bağımsız listeler için a = [1, 2]; b = a.copy() yazılmalı.",
           "en": "a = b = [1, 2] creates one list referenced twice. For independent lists use a = [1, 2]; b = a.copy()."
+        },
+        "goal": {
+          "tr": "a'yı değiştirirken b'yi [1, 2] olarak korumak",
+          "en": "change a while b stays [1, 2]"
         }
       },
       {
@@ -1095,8 +1187,8 @@
         ],
         "answer": 0,
         "explanation": {
-          "tr": "count += 1 atama olduğundan count inc içinde yerel sayılır ve okunmadan önce atanamaz. Çözüm: nonlocal count satırı.",
-          "en": "count += 1 is an assignment, so count is local to inc and read before assignment. Fix: add nonlocal count."
+          "tr": "count += 1 bir atama olduğu için count, inc içinde yerel sayılır ve değer almadan okunmaya çalışılır. Çözüm: inc içine nonlocal count satırı eklemek.",
+          "en": "count += 1 is an assignment, so count is local to inc and is read before it has a value. Fix: add nonlocal count inside inc."
         }
       },
       {

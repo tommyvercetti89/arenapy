@@ -59,7 +59,7 @@ if x = 5:
     {
       code: `age = 10
 print("Yaş: " + age)`,
-      options: [{ tr: "age, str(age) ile string'e çevrilmeli", en: "age must be converted with str(age)" }, { tr: "print içinde virgül kullanılmalı", en: "print should use a comma" }, { tr: "age float olmalı", en: "age should be a float" }, { tr: "Tırnaklar çift olmalı", en: "Quotes must be double" }],
+      options: [{ tr: "age, str(age) ile string'e çevrilmeli", en: "age must be converted with str(age)" }, { tr: "print yalnızca string yazdırabilir", en: "print can only output strings" }, { tr: "age float olmalı", en: "age should be a float" }, { tr: "Tırnaklar çift olmalı", en: "Quotes must be double" }],
       answer: 0,
       bugError: "TypeError",
       explanation: {
@@ -83,6 +83,7 @@ print(x[3])`,
 for i in range(1, 5):
     total += i
 print(total)`,
+      goal: { tr: "1'den 5'e kadar (5 dahil) toplamak, yani 15 yazmak", en: "add 1 through 5 (5 included), so print 15" },
       options: [{ tr: "range(1, 5) 5'i içermez; range(1, 6) olmalı", en: "range(1, 5) excludes 5; it should be range(1, 6)" }, { tr: "total önce 1 yapılmalı", en: "total should start at 1" }, { tr: "+= yerine = kullanılmalı", en: "It should use = instead of +=" }, { tr: "i yerine total yazılmalı", en: "It should print total instead of i" }],
       answer: 0,
       bugOutput: "10",
@@ -93,7 +94,7 @@ print(total)`,
     },
     {
       code: `print(int("3.5"))`,
-      options: [{ tr: "int() ondalıklı string çeviremez; float kullanılmalı", en: "int() cannot parse a decimal string; use float" }, { tr: "Tırnaklar kaldırılmalı", en: "The quotes should be removed" }, { tr: "3.5 tam sayı değil", en: "3.5 is not an integer" }, { tr: "int yerine round kullanılmalı", en: "Use round instead of int" }],
+      options: [{ tr: "int() ondalıklı string çeviremez; float kullanılmalı", en: "int() cannot parse a decimal string; use float" }, { tr: "int() hiçbir string'i çeviremez", en: "int() cannot convert any string" }, { tr: "Ondalık ayırıcı virgül olmalı: \"3,5\"", en: "The decimal separator should be a comma: \"3,5\"" }, { tr: "int yerine round kullanılmalı", en: "Use round instead of int" }],
       answer: 0,
       bugError: "ValueError",
       explanation: {
@@ -120,6 +121,7 @@ print(total)`,
     return items
 print(add(1))
 print(add(2))`,
+      goal: { tr: "her çağrıda yeni bir liste döndürmek: önce [1], sonra [2]", en: "return a new list on each call: first [1], then [2]" },
       options: [{ tr: "Varsayılan liste çağrılar arasında paylaşılıyor; items=None kullanılmalı", en: "The default list is shared between calls; use items=None" }, { tr: "append yerine add kullanılmalı", en: "append should be add" }, { tr: "return ifadesi yanlış yerde", en: "The return statement is in the wrong place" }, { tr: "Fonksiyon iki parametre alamaz", en: "A function cannot take two parameters" }],
       answer: 0,
       bugOutput: "[1]\n[1, 2]",
@@ -131,6 +133,7 @@ print(add(2))`,
     {
       code: `average = 7 // 2
 print("Ortalama:", average)`,
+      goal: { tr: "7 ile 2'nin oranını 3.5 olarak yazmak", en: "print 7 divided by 2 as 3.5" },
       options: [{ tr: "// tam sayı bölme yapar; ondalık sonuç için / gerekli", en: "// is floor division; use / for a decimal result" }, { tr: "7 ve 2 yer değiştirmeli", en: "7 and 2 are swapped" }, { tr: "print içinde virgül olmamalı", en: "print should not use a comma" }, { tr: "average string olmalı", en: "average should be a string" }],
       answer: 0,
       bugOutput: "Ortalama: 3",
@@ -143,7 +146,7 @@ print("Ortalama:", average)`,
       code: `s = "abc"
 s[0] = "A"
 print(s)`,
-      options: [{ tr: "String'ler değiştirilemez; yeni string oluşturulmalı", en: "Strings are immutable; build a new string instead" }, { tr: "İndeks 1'den başlar", en: "Indexes start at 1" }, { tr: "s listeye çevrilmeli", en: "s should be converted to a list" }, { tr: "Tırnaklar tek olmalı", en: "Quotes should be single" }],
+      options: [{ tr: "String'ler değiştirilemez; yeni string oluşturulmalı", en: "Strings are immutable; build a new string instead" }, { tr: "İndeks 1'den başlar", en: "Indexes start at 1" }, { tr: "s önce boş string yapılmalı", en: "s should be set to an empty string first" }, { tr: "Tırnaklar tek olmalı", en: "Quotes should be single" }],
       answer: 0,
       bugError: "TypeError",
       explanation: {
@@ -156,6 +159,7 @@ print(s)`,
 b = a
 b.append(4)
 print(a)`,
+      goal: { tr: "a'yı değiştirmeden b'ye 4 eklemek", en: "add 4 to b without changing a" },
       options: [{ tr: "b = a kopya oluşturmaz; b = a[:] kullanılmalı", en: "b = a does not copy; use b = a[:]" }, { tr: "append yerine push gerekli", en: "append should be push" }, { tr: "Liste önce boşaltılmalı", en: "The list should be emptied first" }, { tr: "print(b) yazılmalıydı", en: "It should print b" }],
       answer: 0,
       bugOutput: "[1, 2, 3, 4]",
@@ -168,6 +172,7 @@ print(a)`,
       code: `def square(x):
     x * x
 print(square(4))`,
+      goal: { tr: "4'ün karesini, yani 16 yazmak", en: "print the square of 4, which is 16" },
       options: [{ tr: "return eksik; fonksiyon None döndürür", en: "The return statement is missing; the function returns None" }, { tr: "x * x yerine x ** 2 olmalı", en: "x * x should be x ** 2" }, { tr: "print fonksiyon içine alınmalı", en: "print should be inside the function" }, { tr: "square(4) yanlış argüman", en: "square(4) passes the wrong argument" }],
       answer: 0,
       bugOutput: "None",
@@ -205,6 +210,7 @@ print(count)`,
       code: `nums = [10, 20, 30, 40]
 first_two = nums[0:3]
 print(first_two)`,
+      goal: { tr: "ilk iki elemanı yazmak: [10, 20]", en: "print the first two elements: [10, 20]" },
       options: [{ tr: "Dilimlemede bitiş hariçtir; nums[0:2] olmalı", en: "Slicing excludes the stop; use nums[0:2]" }, { tr: "nums[0:3] üç eleman almaz", en: "nums[0:3] does not take three elements" }, { tr: "İlk iki eleman nums[1:2]", en: "The first two are nums[1:2]" }, { tr: "Liste önce sıralanmalı", en: "The list must be sorted first" }],
       answer: 0,
       bugOutput: "[10, 20, 30]",
@@ -217,11 +223,12 @@ print(first_two)`,
       code: `flag = "False"
 if flag:
     print("Çalıştı")`,
+      goal: { tr: "bayrak kapalıyken hiçbir şey yazmamak", en: "print nothing while the flag is off" },
       options: [{ tr: "\"False\" string'i truthy'dir; bool değeri kullanılmalı", en: "\"False\" is a truthy string; use a boolean value" }, { tr: "if yerine while kullanılmalı", en: "Use while instead of if" }, { tr: "print girintisi eksik", en: "The print indentation is missing" }, { tr: "flag None olmalı", en: "flag should be None" }],
       answer: 0,
       bugOutput: "Çalıştı",
       explanation: {
-        tr: `Boş olmayan her string doğrudur kabul edilir; "False" yazısı özel değildir. Doğrusu: flag = False.`,
+        tr: `Boş olmayan her string doğru kabul edilir; "False" yazısının özel bir anlamı yoktur. Doğrusu: flag = False.`,
         en: `Any non-empty string is truthy; the word "False" is not special. Correct form: flag = False.`
       }
     },
@@ -229,7 +236,7 @@ if flag:
       code: `point = (3, 4)
 point[0] = 5
 print(point)`,
-      options: [{ tr: "Tuple değiştirilemez; liste kullanılmalı", en: "Tuples are immutable; use a list" }, { tr: "İndeks 1'den başlar", en: "Indexes start at 1" }, { tr: "Parantez yerine köşeli parantez gerekli", en: "Square brackets are required" }, { tr: "point yeniden tanımlanmalı", en: "point must be redefined" }],
+      options: [{ tr: "Tuple değiştirilemez; liste kullanılmalı", en: "Tuples are immutable; use a list" }, { tr: "İndeks 1'den başlar", en: "Indexes start at 1" }, { tr: "Demet en az üç eleman içermeli", en: "A tuple needs at least three elements" }, { tr: "point yeniden tanımlanmalı", en: "point must be redefined" }],
       answer: 0,
       bugError: "TypeError",
       explanation: {
@@ -243,6 +250,7 @@ print(point)`,
     {
       code: `funcs = [lambda: i for i in range(3)]
 print([f() for f in funcs])`,
+      goal: { tr: "[0, 1, 2] yazmak", en: "print [0, 1, 2]" },
       options: [{ tr: "Lambda i'yi çağrı anında okur; lambda i=i: i olmalı", en: "Lambdas read i at call time; use lambda i=i: i" }, { tr: "range(3) yanlış aralık", en: "range(3) is the wrong range" }, { tr: "Liste yerine tuple gerekli", en: "A tuple is needed instead of a list" }, { tr: "f() yerine f yazılmalı", en: "It should be f instead of f()" }],
       answer: 0,
       bugOutput: "[2, 2, 2]",
@@ -255,17 +263,19 @@ print([f() for f in funcs])`,
       code: `nums = [3, 1, 2]
 nums = nums.sort()
 print(nums)`,
+      goal: { tr: "sıralı listeyi yazmak: [1, 2, 3]", en: "print the sorted list: [1, 2, 3]" },
       options: [{ tr: "sort() None döndürür; ayrı satırda nums.sort() yazılmalı", en: "sort() returns None; call nums.sort() on its own line" }, { tr: "sort() listeyi değiştirmez", en: "sort() does not modify the list" }, { tr: "sorted() çalışmaz", en: "sorted() does not work" }, { tr: "Liste önce kopyalanmalı", en: "The list must be copied first" }],
       answer: 0,
       bugOutput: "None",
       explanation: {
-        tr: `sort() listeyi yerinde sıralar ve None döndürür; dönüş None'a atandığı için nums artık None. Doğrusu: nums.sort() tek başına ya da nums = sorted(nums).`,
-        en: `sort() sorts in place and returns None; nums is now None. Use nums.sort() alone or nums = sorted(nums).`
+        tr: `sort() listeyi yerinde sıralar ve None döndürür. Bu None, nums adına atandığı için liste kaybolur. Doğrusu: nums.sort() satırını tek başına yazmak ya da nums = sorted(nums).`,
+        en: `sort() sorts in place and returns None. That None is assigned to nums, so the list is lost. Use nums.sort() on its own line or nums = sorted(nums).`
       }
     },
     {
       code: `s = "hello"
 print(s[:-1])`,
+      goal: { tr: "kelimeyi tersten yazmak: olleh", en: "print the word reversed: olleh" },
       options: [{ tr: "Ters çevirmek için s[::-1] gerekli", en: "Use s[::-1] to reverse" }, { tr: "Önce upper() çağrılmalı", en: "upper() should be called first" }, { tr: "s[1:] yazılmalı", en: "It should be s[1:]" }, { tr: "String'ler dilimlenemez", en: "Strings cannot be sliced" }],
       answer: 0,
       bugOutput: "hell",
@@ -280,6 +290,7 @@ if price == 0.3:
     print("Eşit")
 else:
     print("Eşit değil")`,
+      goal: { tr: "0.1 + 0.2 ile 0.3'ü eşit saymak", en: "treat 0.1 + 0.2 and 0.3 as equal" },
       options: [{ tr: "Float karşılaştırması hassas; math.isclose kullanılmalı", en: "Float comparison is inexact; use math.isclose" }, { tr: "0.3 yerine 0.30 yazılmalı", en: "0.3 should be written as 0.30" }, { tr: "== yerine = kullanılmalı", en: "= should replace ==" }, { tr: "price string olmalı", en: "price should be a string" }],
       answer: 0,
       bugOutput: "Eşit değil",
@@ -291,12 +302,13 @@ else:
     {
       code: `name = "Ada"
 print("Merhaba {name}")`,
-      options: [{ tr: "f-string öneki eksik; f\"Merhaba {name}\" olmalı", en: "The f prefix is missing; use f\"Hello {name}\"" }, { tr: "Süslü parantezler kaldırılmalı", en: "The braces should be removed" }, { tr: "name format() içinde verilmeli", en: "name should be passed to format()" }, { tr: "print yerine echo kullanılmalı", en: "Use echo instead of print" }],
+      goal: { tr: "Merhaba Ada yazmak", en: "print Merhaba Ada" },
+      options: [{ tr: "f-string öneki eksik; f\"Merhaba {name}\" olmalı", en: "The f prefix is missing; use f\"Merhaba {name}\"" }, { tr: "Süslü parantezler kaldırılmalı", en: "The braces should be removed" }, { tr: "Değişken adı tırnak içine alınmalı: {\"name\"}", en: "The variable name should be quoted: {\"name\"}" }, { tr: "print yerine echo kullanılmalı", en: "Use echo instead of print" }],
       answer: 0,
       bugOutput: "Merhaba {name}",
       explanation: {
-        tr: `Parantez içi ifadenin çalışması için string'in f ile başlaması gerekir: f"Merhaba {name}".`,
-        en: `The string must start with f for the braces to be evaluated: f"Hello {name}".`
+        tr: `Süslü parantez içindeki adın değerine dönüşmesi için string f ile başlamalıdır: f"Merhaba {name}".`,
+        en: `The string must start with f for the braces to be evaluated: f"Merhaba {name}".`
       }
     },
     {
@@ -304,6 +316,7 @@ print("Merhaba {name}")`,
 for x in [1, 2, 3]:
     total = x
 print(total)`,
+      goal: { tr: "listenin toplamını, yani 6 yazmak", en: "print the sum of the list, which is 6" },
       options: [{ tr: "Toplamak için total += x yazılmalı", en: "Use total += x to accumulate" }, { tr: "total 1'den başlamalı", en: "total should start at 1" }, { tr: "Liste yanlış sıralanmış", en: "The list is in the wrong order" }, { tr: "print döngü içine alınmalı", en: "print should be inside the loop" }],
       answer: 0,
       bugOutput: "3",
@@ -316,6 +329,7 @@ print(total)`,
       code: `a = [1, 2]
 a.append([3, 4])
 print(a)`,
+      goal: { tr: "[1, 2, 3, 4] elde etmek", en: "get [1, 2, 3, 4]" },
       options: [{ tr: "Elemanları eklemek için extend gerekli", en: "Use extend to add the elements" }, { tr: "append iki eleman alamaz", en: "append cannot take two elements" }, { tr: "Köşeli parantezler gereksiz", en: "The square brackets are unnecessary" }, { tr: "a yeniden tanımlanmalı", en: "a must be redefined" }],
       answer: 0,
       bugOutput: "[1, 2, [3, 4]]",
@@ -330,6 +344,7 @@ if age > 18 or age < 65:
     print("Uygun")
 else:
     print("Uygun değil")`,
+      goal: { tr: "yalnızca 18 ile 65 arasındakilere \"Uygun\" demek", en: "say \"Uygun\" only for ages between 18 and 65" },
       options: [{ tr: "Koşullar 'and' ile birleştirilmeli", en: "The conditions must be joined with and" }, { tr: "> yerine >= kullanılmalı", en: "Use >= instead of >" }, { tr: "else bloğu gereksiz", en: "The else block is unnecessary" }, { tr: "age string olmalı", en: "age should be a string" }],
       answer: 0,
       bugOutput: "Uygun",
@@ -361,8 +376,8 @@ countdown(3)`,
       answer: 0,
       bugError: "RecursionError",
       explanation: {
-        tr: `n sonsuza kadar azalır ve giderek artan çağrılar RecursionError verir. Başa if n <= 0: return eklenmeli.`,
-        en: `n decreases forever and the growing call stack raises RecursionError. Add if n <= 0: return at the top.`
+        tr: `n hiç durmadan azalır, iç içe çağrılar birikir ve sonunda RecursionError oluşur. Fonksiyonun başına if n <= 0: return eklenmeli.`,
+        en: `n decreases forever, nested calls pile up and RecursionError is raised. Add if n <= 0: return at the top.`
       }
     }
   ],
@@ -374,6 +389,7 @@ a = [[1, 2], [3, 4]]
 b = copy.copy(a)
 b[0][0] = 99
 print(a)`,
+      goal: { tr: "b'yi değiştirirken a'yı aynen korumak", en: "change b while keeping a intact" },
       options: [{ tr: "copy.copy sığ kopyadır; deepcopy kullanılmalı", en: "copy.copy is shallow; use deepcopy" }, { tr: "copy modülü import edilmemeli", en: "The copy module should not be imported" }, { tr: "b bağımsız zaten, hata yok", en: "b is already independent; there is no bug" }, { tr: "a önce tuple'a çevrilmeli", en: "a should be converted to a tuple" }],
       answer: 0,
       bugOutput: "[[99, 2], [3, 4]]",
@@ -389,6 +405,7 @@ print(a)`,
     finally:
         return 2
 print(f())`,
+      goal: { tr: "try içindeki 1 değerini döndürmek", en: "return the 1 from the try block" },
       options: [{ tr: "finally içindeki return, try'ın return'ünü ezer", en: "The return in finally overrides the return in try" }, { tr: "try bloğu return edemez", en: "try blocks cannot return" }, { tr: "finally her zaman çalışır ama değeri değiştirmez", en: "finally always runs but cannot change the value" }, { tr: "İki return sözdizimi hatasıdır", en: "Two returns are a syntax error" }],
       answer: 0,
       bugOutput: "2",
@@ -406,6 +423,7 @@ d1 = Dog()
 d2 = Dog()
 d1.add("otur")
 print(d2.tricks)`,
+      goal: { tr: "her köpeğin kendi numara listesi olması", en: "give each dog its own list of tricks" },
       options: [{ tr: "tricks sınıf değişkeni; __init__ içinde self.tricks = [] olmalı", en: "tricks is a class attribute; set self.tricks = [] in __init__" }, { tr: "add metodu static olmalı", en: "add should be a static method" }, { tr: "d2 oluşturulmamalı", en: "d2 should not be created" }, { tr: "append yerine add kullanılmalı", en: "append should be add" }],
       answer: 0,
       bugOutput: "['otur']",
@@ -419,18 +437,20 @@ print(d2.tricks)`,
 counts = d.setdefault("x", 0)
 counts += 1
 print(d)`,
-      options: [{ tr: "setdefault değerin kopyasını döndürür; d[\"x\"] += 1 kullanılmalı", en: "setdefault returns the value; use d[\"x\"] += 1" }, { tr: "setdefault anahtar oluşturmaz", en: "setdefault does not create the key" }, { tr: "0 yerine 1 verilmeli", en: "0 should be passed instead of 1" }, { tr: "print d değil counts yazmalı", en: "print should show counts, not d" }],
+      goal: { tr: "sözlükteki sayacı 1 yapmak: {'x': 1}", en: "raise the counter in the dictionary to 1: {'x': 1}" },
+      options: [{ tr: "counts yalnızca 0 değerine bağlı bir isim; d[\"x\"] += 1 kullanılmalı", en: "counts is just a name bound to the value 0; use d[\"x\"] += 1" }, { tr: "setdefault anahtar oluşturmaz", en: "setdefault does not create the key" }, { tr: "setdefault'a 0 yerine 1 verilmeli", en: "1 should be passed to setdefault instead of 0" }, { tr: "print d değil counts yazmalı", en: "print should show counts, not d" }],
       answer: 0,
       bugOutput: "{'x': 0}",
       explanation: {
-        tr: `Küçük int'ler üzerinde += yeni değer üretir; sözlükteki değer güncellenmez. Doğrusu: d["x"] += 1 veya d["x"] = counts.`,
-        en: `+= on an int creates a new value; the dictionary keeps 0. Use d["x"] += 1 or d["x"] = counts.`
+        tr: `setdefault sözlükteki nesnenin kendisini döndürür ama int değiştirilemez. counts += 1 yeni bir int üretip counts adını ona bağlar, sözlükteki 0 yerinde kalır. Doğrusu: d["x"] += 1 veya d["x"] = counts.`,
+        en: `setdefault returns the very object stored in the dictionary, but ints are immutable. counts += 1 creates a new int and rebinds the name counts, so the dictionary keeps 0. Use d["x"] += 1 or d["x"] = counts.`
       }
     },
     {
       code: `g = (x for x in [1, 2, 3])
 print(sum(g), sum(g))`,
-      options: [{ tr: "Generator tek kullanımlıktır; ikinci sum 0 verir", en: "A generator is single-use; the second sum is 0" }, { tr: "sum yerine total kullanılmalı", en: "total should be used instead of sum" }, { tr: "Generator listeye çevrilmeli", en: "The generator should be converted to a list" }, { tr: "print iki değeri yazdıramaz", en: "print cannot output two values" }],
+      goal: { tr: "aynı toplamı iki kez yazmak: 6 6", en: "print the same sum twice: 6 6" },
+      options: [{ tr: "Generator tek kullanımlıktır; ikinci sum 0 verir", en: "A generator is single-use; the second sum is 0" }, { tr: "sum yerine total kullanılmalı", en: "total should be used instead of sum" }, { tr: "Generator sıfırdan büyük değer üretemez", en: "A generator cannot produce values above zero" }, { tr: "print iki değeri yazdıramaz", en: "print cannot output two values" }],
       answer: 0,
       bugOutput: "6 0",
       explanation: {
@@ -440,6 +460,7 @@ print(sum(g), sum(g))`,
     },
     {
       code: `print(0.1 * 3 == 0.3)`,
+      goal: { tr: "True yazmak", en: "print True" },
       options: [{ tr: "Float çarpımı hassas değil; isclose kullanılmalı", en: "Float multiplication is inexact; use isclose" }, { tr: "0.1 yerine 1/10 yazılmalı", en: "Write 1/10 instead of 0.1" }, { tr: "== her zaman True verir", en: "== always returns True" }, { tr: "3 yerine 3.0 yazılmalı", en: "Write 3.0 instead of 3" }],
       answer: 0,
       bugOutput: "False",
@@ -450,6 +471,7 @@ print(sum(g), sum(g))`,
     },
     {
       code: `print(-7 // 2)`,
+      goal: { tr: "ondalık kısmı atıp -3 yazmak", en: "drop the decimal part and print -3" },
       options: [{ tr: "// negatifte tabana yuvarlar; sıfıra doğru kırpmak için int(-7 / 2)", en: "// rounds toward the floor for negatives; use int(-7 / 2) to truncate toward zero" }, { tr: "-7 // 2 = -3 olmalı", en: "-7 // 2 should be -3" }, { tr: "Negatif sayılarda // kullanılamaz", en: "// cannot be used with negatives" }, { tr: "Sonuç float olmalı", en: "The result should be a float" }],
       answer: 0,
       bugOutput: "-4",
@@ -462,6 +484,7 @@ print(sum(g), sum(g))`,
       code: `a = b = [1, 2]
 a.append(3)
 print(b)`,
+      goal: { tr: "a'yı değiştirirken b'yi [1, 2] olarak korumak", en: "change a while b stays [1, 2]" },
       options: [{ tr: "Zincir atama aynı listeye iki referans verir; ayrı kopya gerekli", en: "Chained assignment gives two references to one list; copy separately" }, { tr: "append b'yi etkilemez", en: "append cannot affect b" }, { tr: "Zincir atama sözdizimi hatalı", en: "Chained assignment is a syntax error" }, { tr: "b tuple olmalı", en: "b should be a tuple" }],
       answer: 0,
       bugOutput: "[1, 2, 3]",
@@ -483,8 +506,8 @@ print(c(), c())`,
       answer: 0,
       bugError: "UnboundLocalError",
       explanation: {
-        tr: `count += 1 atama olduğundan count inc içinde yerel sayılır ve okunmadan önce atanamaz. Çözüm: nonlocal count satırı.`,
-        en: `count += 1 is an assignment, so count is local to inc and read before assignment. Fix: add nonlocal count.`
+        tr: `count += 1 bir atama olduğu için count, inc içinde yerel sayılır ve değer almadan okunmaya çalışılır. Çözüm: inc içine nonlocal count satırı eklemek.`,
+        en: `count += 1 is an assignment, so count is local to inc and is read before it has a value. Fix: add nonlocal count inside inc.`
       }
     },
     {
